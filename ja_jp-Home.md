@@ -1,6 +1,6 @@
-# ⏱️ Vanilla Outsider: True Sleep Wiki
+# ⏱️ Vanilla Outsider: トゥルースリープ (True Sleep) Wiki
 
-🌐 **Languages**: [[🇺🇸 English|ja_jp-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
 <div align="center">
 
@@ -15,80 +15,80 @@
 
 ---
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **リポジトリソースコードに関する免責事項**: このWikiのドキュメントは**リポジトリ内の現在のソースコードの状態**を反映しており、CurseForgeおよびModrinthでの公式リリース前の最新コミットや開発中の機能が含まれている場合があります。
 
 ---
 
-## 🧭 Master Documentation Portal
+## 🧭 メインドキュメンテーションポータル
 
-Welcome to the official technical documentation for **Vanilla Outsider: True Sleep**, an advanced world simulation mod developed under the **Vanilla Outsider (VO)** design philosophy.
+**Vanilla Outsider: トゥルースリープ (True Sleep)** の公式技術ドキュメントへようこそ。本プロジェクトは、バニラの拡張を重視する **Vanilla Outsider (VO)** 設計思想に基づいて開発された高度なワールドシミュレーションMODです。
 
-In vanilla Minecraft, sleeping skips the night instantly by advancing the world clock from dusk to dawn in 0 ticks ($100\text{ ticks}$ fade). While convenient, this instantly halts background world simulation: furnaces freeze mid-smelt, crops and baby animals pause growth, and potions fail to progress.
+バニラのMinecraftでは、ベッドで寝ると夕暮れから夜明けまで0ティック（画面フェード $100\text{ ticks}$）で世界時計をスキップします。これは手軽である反面、背後のワールドシミュレーションを完全に停止させてしまいます。かまどの製錬は途中で凍結し、作物や動物の子供の成長は止まり、醸造台のポーション作成も進みません。
 
-**True Sleep replaces the vanilla instant time skip with an ultra-smooth, continuous server tick acceleration engine (Time Warp)**. Time accelerates smoothly up to 50x–250x speed while keeping the entire living world active, complete with machine acceleration, biological farm aging, and seamless celestial sky rendering.
+**True Sleepは、バニラの瞬間スキップを極めて滑らかな連続サーバーTick加速エンジン（Time Warp）へと刷新します**。世界全体を生きたまま稼働させながら、時間を50倍〜250倍の速度へとスムーズに加速させ、各種製造マシンの高速動作、家畜の生物学的成熟、美しい天体のリアルタイムタイムラプスを実現します。
 
 ---
 
-## 🌟 Core Subsystem Matrix
+## 🌟 コアサブシステムマトリックス
 
-| Subsystem | Technical Description | Reference Page |
+| サブシステム | 技術的説明 | 参照ページ |
 | :--- | :--- | :--- |
-| **⚡ Time Warp & Stride Acceleration** | Dynamically scales server tick rate and time stride ($20\text{ to }100{,}000\text{ Virtual TPS}$) with smooth 15-tick deceleration wind-downs. | [[Time Warp & Tick Acceleration|ja_jp-Time-Warp-and-Tick-Acceleration]] |
-| **🔥 Machine & Hopper Acceleration** | Multi-ticks furnaces, smokers, brewing stands, beehives, and coupled hoppers to match warp speed. | [[Machine & Hopper Acceleration|ja_jp-Machine-and-Hopper-Acceleration]] |
-| **🐑 Mob Stasis & Biological Aging** | Freezes dangerous mob pathfinding while simulating baby animal growth, egg timers, and sheep grass grazing. | [[Mob Stasis & Biological Aging|ja_jp-Mob-Stasis-and-Biological-Aging]] |
-| **🥖 Sleep Hunger & Drown Immunity** | Simulates natural sleep food exhaustion ($\text{safety floor at } 6\text{ hunger}$) and pulmonary oxygen stasis. | [[Sleep Hunger & Drown Immunity|ja_jp-Sleep-Hunger-and-Drown-Immunity]] |
-| **🌌 Celestial Sky & Cinematics** | Eliminates screen blackouts and applies angular interpolation lerp ($0.35\text{ factor}$) for sun/moon time-lapses. | [[Celestial Sky & Client Cinematics|ja_jp-Celestial-Sky-and-Client-Cinematics]] |
-| **🎛️ Dynamic GameRules** | Fully configurable namespaced GameRules in `truesleep:config` and per-mob unfreeze rules in `truesleep:mob_settings`. | [[GameRules Reference|ja_jp-GameRules]] |
-| **💻 Dedicated Brigadier Command** | Full `/truesleep` command suite (`status`, `get`, `set`, `reset`, `reload`) with Gamemaster permissions. | [[Command Suite|ja_jp-Commands]] |
-| **⚙️ Config GUI & ModMenu** | JSON configuration (`truesleep.json`), Cloth Config integration, and hot-reloading capabilities. | [[Configuration & GUI|ja_jp-Configuration]] |
-| **🏷️ Data-Driven Tag Extension** | Extensible datapack tags `#truesleep:accelerated_machines` and `#truesleep:worker_mobs`. | [[API & Data Tags|ja_jp-API-and-Tags]] |
+| **⚡ タイムワープとTick加速エンジン** | サーバーTickレートと時間ステップを動的に拡大縮小（$20\text{ 〜 }100{,}000\text{ Virtual TPS}$）し、15刻の滑らかな減速を実現。 | [[タイムワープとTick加速エンジン|ja_jp-Time-Warp-and-Tick-Acceleration]] |
+| **🔥 マシンとホッパーの加速** | かまど、燻製器、溶鉱炉、醸造台、養蜂箱、連動ホッパーのTick処理をワープ速度に合わせて高速実行。 | [[マシンとホッパーの加速|ja_jp-Machine-and-Hopper-Acceleration]] |
+| **🐑 モブ停止と生物学的成長シミュレーション** | 敵対モブの移動AIを一時停止しつつ、子供動物の成長、産卵タイマー、羊の草食いによる羊毛再生を忠実にシミュレート。 | [[モブ停止と生物学的成長シミュレーション|ja_jp-Mob-Stasis-and-Biological-Aging]] |
+| **🥖 睡眠時空腹消費と溺死無効化** | 睡眠時の自然な満腹度消費をシミュレート（安全下限：$6\text{ 満腹ポイント}$）。水中で眠っても溺死しない肺停止保護を付与。 | [[睡眠時空腹消費と溺死無効化|ja_jp-Sleep-Hunger-and-Drown-Immunity]] |
+| **🌌 天体スムーズ補間とシネマティックスカイ** | 画面暗転を完全に撤廃し、角度線形補間（$0.35\text{ 係数}$）により太陽と月が滑らかに流れるタイムラプスを描画。 | [[天体スムーズ補間とシネマティックスカイ|ja_jp-Celestial-Sky-and-Client-Cinematics]] |
+| **🎛️ 動的ゲームルール (GameRules)** | `truesleep:config` やモブごとの `truesleep:mob_settings` で個別に凍結解除可能な充実した設定ルール。 | [[ゲームルール（GameRules）リファレンス|ja_jp-GameRules]] |
+| **💻 専用Brigadierコマンド** | 管理者権限に対応した `/truesleep` コマンドスイート（`status`, `get`, `set`, `reset`, `reload`）。 | [[Brigadierコマンドスイート (/truesleep)|ja_jp-Commands]] |
+| **⚙️ 設定画面とModMenu連携** | JSON設定ファイル (`truesleep.json`)、Cloth ConfigによるGUI設定画面、設定の即時再読み込み機能。 | [[設定ファイルとGUI画面|ja_jp-Configuration]] |
+| **🏷️ データ駆動型タグ拡張** | データパックで自由に追加可能な `#truesleep:accelerated_machines` および `#truesleep:worker_mobs` タグ。 | [[APIとデータ駆動型タグ|ja_jp-API-and-Tags]] |
 
 ---
 
-## 🚀 Quick Start & Survival Guide
+## 🚀 クイックスタート＆サバイバルガイド
 
-### 1. Installation
-1. Install **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`).
-2. Download `vanilla-outsider-true-sleep-1.3.22+26.2.jar` (or matching game version build).
-3. Ensure required dependency **Dasik Library** (`>=1.8.0`) is installed in `.minecraft/mods`.
-4. Launch Minecraft using **Java 25+** (or Java 21 for 1.21.x / Java 17 for 1.20.1).
+### 1. 導入手順
+1. **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`) をインストールします。
+2. `vanilla-outsider-true-sleep-1.3.22+26.2.jar`（または対象バージョン向けビルド）をダウンロードします。
+3. 必須前提MOD **Dasik Library** (`>=1.8.0`) が `.minecraft/mods` に導入されていることを確認します。
+4. **Java 25+** を使用してMinecraftを起動します（1.21.xの場合はJava 21、1.20.1の場合はJava 17）。
 
-### 2. In-Game Usage
-1. Right-click any Bed when time reaches `12542 ticks` (Sunset/Night).
-2. Instead of a pitch-black screen, you remain in-world as the night flies by in a smooth cinematic time-lapse!
-3. Watch the moon and stars arc gracefully across the sky while your furnaces smelt ores at hyperspeed.
-4. Wake up at sunrise (`0 ticks`) feeling refreshed, ready for breakfast.
+### 2. ゲーム内での使い方
+1. 時間が `12542 ticks`（夕暮れ・夜）に達したら、ベッドを右クリックして就寝します。
+2. 従来の真っ暗な暗転画面は一切なく、滑らかなシネマティックタイムラプスとして夜が目の前を駆け抜けます！
+3. かまどが超高速で鉱石を精錬する中、月や満天の星が夜空を美しく流れていく様子を眺めましょう。
+4. 日の出（`0 ticks`）とともにスッキリ目覚め、新たな一日をスタートできます。
 
 ---
 
-## 📚 Complete Wiki Navigation Index
+## 📚 完全Wikiナビゲーションインデックス
 
 ```
 True Sleep Wiki Root
 ├── 🧭 Compatibility & Lifecycle
-│   ├── Multi-Era Version Matrix --------------> [[Version Compatibility|ja_jp-Version-Compatibility]]
-│   ├── Developer Setup & Gradle Builds --------> [[Developer Setup & Building|ja_jp-Developer-Setup-and-Building]]
-│   └── Troubleshooting & FAQ ------------------> [[Troubleshooting & FAQ|ja_jp-Troubleshooting-and-FAQ]]
+│   ├── [[バージョン互換性とライフサイクル|ja_jp-Version-Compatibility]]
+│   ├── [[開発者環境とビルド手順|ja_jp-Developer-Setup-and-Building]]
+│   └── [[トラブルシューティングとよくある質問|ja_jp-Troubleshooting-and-FAQ]]
 ├── 🎮 Core Gameplay Mechanics
-│   ├── Time Warp & Stride Acceleration -------> [[Time Warp & Tick Acceleration|ja_jp-Time-Warp-and-Tick-Acceleration]]
-│   ├── Machine & Hopper Acceleration ----------> [[Machine & Hopper Acceleration|ja_jp-Machine-and-Hopper-Acceleration]]
-│   ├── Mob Stasis & Biological Aging ----------> [[Mob Stasis & Biological Aging|ja_jp-Mob-Stasis-and-Biological-Aging]]
-│   ├── Sleep Hunger & Drown Immunity ----------> [[Sleep Hunger & Drown Immunity|ja_jp-Sleep-Hunger-and-Drown-Immunity]]
-│   └── Celestial Sky & Client Cinematics ------> [[Celestial Sky & Client Cinematics|ja_jp-Celestial-Sky-and-Client-Cinematics]]
+│   ├── [[タイムワープとTick加速エンジン|ja_jp-Time-Warp-and-Tick-Acceleration]]
+│   ├── [[マシンとホッパーの加速|ja_jp-Machine-and-Hopper-Acceleration]]
+│   ├── [[モブ停止と生物学的成長シミュレーション|ja_jp-Mob-Stasis-and-Biological-Aging]]
+│   ├── [[睡眠時空腹消費と溺死無効化|ja_jp-Sleep-Hunger-and-Drown-Immunity]]
+│   └── [[天体スムーズ補間とシネマティックスカイ|ja_jp-Celestial-Sky-and-Client-Cinematics]]
 ├── 🎛️ Administration & Configuration
-│   ├── Namespaced GameRules Registry ----------> [[GameRules Reference|ja_jp-GameRules]]
-│   ├── Brigadier Command Suite (/truesleep) ---> [[Command Suite|ja_jp-Commands]]
-│   ├── JSON Config & Cloth Config GUI ---------> [[Configuration & GUI|ja_jp-Configuration]]
-│   └── Data-Driven Tags & Addon APIs ----------> [[API & Data Tags|ja_jp-API-and-Tags]]
+│   ├── [[ゲームルール（GameRules）リファレンス|ja_jp-GameRules]]
+│   ├── [[Brigadierコマンドスイート (/truesleep)|ja_jp-Commands]]
+│   ├── [[設定ファイルとGUI画面|ja_jp-Configuration]]
+│   └── [[APIとデータ駆動型タグ|ja_jp-API-and-Tags]]
 └── 💻 Technical Architecture
-    ├── Mixin Dissection & Class Map -----------> [[Architecture & Mixins|ja_jp-Architecture-and-Mixins]]
-    └── Bed Chat Hider Synergy -----------------> [[Celestial Sky & Client Cinematics|ja_jp-Celestial-Sky-and-Client-Cinematics]]
+    ├── [[アーキテクチャとMixin詳細|ja_jp-Architecture-and-Mixins]]
+    └── [[天体スムーズ補間とシネマティックスカイ|ja_jp-Celestial-Sky-and-Client-Cinematics]]
 ```
 
 ---
 
-## 📜 Credits & License
+## 📜 クレジットとライセンス
 
-* **Architect & Developer**: **Dasik (Rifaditya)**
-* **Collection**: **Vanilla Outsider (VO)**
-* **License**: **GNU General Public License v3.0 (GPLv3)**
+* **設計およびリード開発者**: **Dasik (Rifaditya)**
+* **所属コレクション**: **Vanilla Outsider (VO)**
+* **ライセンス**: **GNU General Public License v3.0 (GPLv3)**

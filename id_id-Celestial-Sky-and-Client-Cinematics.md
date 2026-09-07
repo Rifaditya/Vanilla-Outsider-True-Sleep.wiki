@@ -1,49 +1,49 @@
-# 🌌 Celestial Sky & Client Cinematics
+# 🌌 Penghalusan Langit & Sinematik Klien
 
-🌐 **Languages**: [[🇺🇸 English|id_id-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🎬 Cinematic Visual Overhaul
-
-In vanilla Minecraft, sleeping triggers a full-screen black overlay (`extractSleepOverlay()`), blinding the player until morning arrives.
-
-**True Sleep completely removes the black overlay**, allowing you to witness the fast-forward celestial motion of the sun, moon, clouds, and stars in real time!
+> > 📌 **Pemberitahuan Sumber Repositori**: Dokumentasi dalam Wiki ini mencerminkan **kondisi kode sumber terkini dalam repositori**, yang mungkin mencakup komit terbaru yang belum dirilis atau fitur dalam pengembangan sebelum rilis publik di CurseForge dan Modrinth.
 
 ---
 
-## 📐 Celestial Angular Smoothing (Lerp)
+## 🎬 Perombakan Visual Sinematik
 
-When the server accelerates from 20 TPS to 50 TPS with 20x stride, the vanilla client's received world clock packets jump in discrete steps. Without smoothing, the sun and moon would appear to stutter across the sky.
+Dalam Minecraft vanilla, tidur memunculkan layar hitam pekat (`extractSleepOverlay()`), membutakan pemain hingga pagi tiba.
 
-True Sleep injects a client-side angular interpolation filter into `SkyRenderer.extractRenderState()`:
+**True Sleep sepenuhnya menghapus layar hitam tersebut**, memungkinkan Anda menikmati pergerakan matahari, bulan, awan, dan gugusan bintang dalam time-lapse nyata yang menakjubkan!
 
-### Mathematical Lerp Equation
+---
+
+## 📐 Penghalusan Sudut Langit (Lerp)
+
+Saat server melaju pada 50 TPS dengan langkah 20x, paket jam dunia yang diterima klien meloncat secara bertahap. Tanpa penghalusan, matahari dan bulan akan tampak patah-patah di langit.
+
+True Sleep menyuntikkan filter interpolasi sudut sisi klien ke dalam `SkyRenderer.extractRenderState()`:
+
+### Formula Matematika Interpolasi Linear (Lerp)
 $$\Delta\theta = \text{normalize}(\text{targetAngle} - \text{lastVisualAngle})$$
 $$\text{sunAngle} = \text{lastVisualAngle} + \Delta\theta \times 0.35$$
 $$\text{moonAngle} = \text{sunAngle} + \pi$$
 $$\text{starAngle} = \text{sunAngle}$$
 
-* A smoothing factor of **$0.35$** provides an optimal balance between high responsiveness and buttery-smooth celestial motion at 60–240 FPS.
+* Faktor penghalusan **0.35** memberikan keseimbangan optimal antara responsivitas dan gerakan langit yang selembut sutra pada 60–240 FPS.
 
 ---
 
-## 🤫 Warden Vibration Suppression
+## 🤫 Peredaman Getaran Warden
 
-The Warden and Sculk Sensors detect player movements, item usages, and block events via `GameEvent` vibrations.
+Warden dan Sensor Sculk mendeteksi pergerakan dan aktivitas pemain melalui getaran akustik `GameEvent`.
 
-During high-speed time warps, thousands of accelerated ticks could generate massive vibration traffic, causing Warden anger spikes and server lag.
+Selama percepatan waktu tinggi, ribuan tick dapat menciptakan lonjakan getaran masif yang memicu kemarahan Warden dan lag server.
 
-True Sleep mixins into `VibrationSystem$Listener.handleGameEvent()`:
-* Automatically suppresses all game event vibrations during active time warp.
-* Prevents accidental Warden awakenings while players sleep safely in deep dark outposts.
+True Sleep mengintervensi `VibrationSystem$Listener.handleGameEvent()`:
+* Secara otomatis meredam dan membisukan semua getaran game event selama percepatan waktu aktif.
+* Mencegah Warden terbangun tanpa sengaja saat pemain tidur nyaman di pos deep dark.
 
 ---
 
-## 🤝 Synergy with Bed Chat Hider
+## 🤝 Sinergi dengan Bed Chat Hider
 
-For the ultimate clean time-lapse experience, pair True Sleep with companion mod **[[Bed Chat Hider|https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider]]**:
-* Adds a **"Hide Chat"** toggle next to "Leave Bed".
-* Clears all chat messages and typing boxes for an unobstructed panoramic sleeping view!
+Untuk pengalaman menonton time-lapse terbersih, gunakan mod pendamping **[Bed Chat Hider](https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider)**:
+* * Menambahkan tombol toggle **«Sembunyikan Obrolan»** di samping tombol «Tinggalkan Tempat Tidur».
+* * Menghilangkan semua teks pesan chat dan bilah pengetikan untuk pemandangan tidur tanpa halangan!

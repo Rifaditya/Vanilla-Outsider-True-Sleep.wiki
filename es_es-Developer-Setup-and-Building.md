@@ -1,61 +1,60 @@
-# 🛠️ Developer Setup & Gradle Building Guide
+# 🛠️ Configuración de Desarrollo y Guía de Compilación con Gradle
 
-🌐 **Languages**: [[🇺🇸 English|es_es-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🏗️ Environment Prerequisites
-
-Building True Sleep from source requires the following toolchains:
-
-1. **Java Development Kit (JDK)**: JDK 25 or higher (e.g., Eclipse Temurin 25 or GraalVM 25).
-2. **Git**: Version 2.40+.
-3. **IDE**: IntelliJ IDEA 2026.1+ or VS Code with Java Extension Pack.
+> > 📌 **Aviso sobre el código fuente del repositorio**: La documentación de esta Wiki refleja el **estado actual del código fuente en el repositorio**, que puede incluir confirmaciones recientes no publicadas o características en desarrollo antes de los lanzamientos públicos en CurseForge y Modrinth.
 
 ---
 
-## 📥 Cloning the Repository
+## 🏗️ Requisitos Previos del Entorno
+
+Para compilar True Sleep desde el código fuente se necesitan las siguientes herramientas:
+
+1. **Java Development Kit (JDK)**: JDK 25 o superior (ej. Eclipse Temurin 25 o GraalVM 25).
+2. **Git**: Versión 2.40+.
+3. **IDE**: IntelliJ IDEA 2026.1+ o VS Code con Java Extension Pack.
+
+---
+
+## 📥 Clonar el Repositorio
 
 ```bash
-# Clone the main True Sleep repository
 git clone https://github.com/Rifaditya/Vanilla-Outsider-True-Sleep.git
 cd Vanilla-Outsider-True-Sleep
 ```
 
 ---
 
-## 🔨 Gradle Build Instructions
+## 🔨 Instrucciones de Compilación con Gradle
 
-True Sleep uses Fabric Loom with Gradle 9.3+ under daemonless builds.
+True Sleep utiliza Fabric Loom con Gradle 9.3+ ejecutándose bajo compilaciones sin demonio (`--no-daemon`).
 
-### 1. Compile and Package JAR
+### 1. Compilar y Empaquetar el JAR
 ```bash
 ./gradlew build --no-daemon
 ```
-The compiled mod JAR and sources JAR will be generated in `build/libs/`:
+El JAR del mod compilado y el JAR de fuentes se generarán en la carpeta `build/libs/`:
 * `vanilla-outsider-true-sleep-1.3.22+26.2.jar`
 * `vanilla-outsider-true-sleep-1.3.22+26.2-sources.jar`
 
-### 2. Run Headless Unit Tests
+### 2. Ejecutar Pruebas Unitarias Headless
 ```bash
 ./gradlew test --no-daemon
 ```
 
-### 3. Launch Development Client
+### 3. Lanzar Cliente de Desarrollo
 ```bash
 ./gradlew runClient --no-daemon
 ```
 
-### 4. Launch Dedicated Development Server
+### 4. Lanzar Servidor Dedicado de Desarrollo
 ```bash
 ./gradlew runServer --no-daemon
 ```
 
 ---
 
-## 📐 Project Structure Map
+## 📐 Mapa de Estructura del Proyecto
 
 ```
 Vanilla-Outsider-True-Sleep/

@@ -1,30 +1,30 @@
-# 🐑 Mob Stasis & Biological Aging
+# 🐑 Éxtasis de Mobs y Envejecimiento Biológico de Granjas
 
-🌐 **Languages**: [[🇺🇸 English|es_es-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🛡️ Mob Stasis (Freezing)
-
-During hyperspeed time warps, fast-moving hostile mobs (Zombies, Skeletons, Creepers) could overwhelm bases or attack sleeping players before they could react.
-
-True Sleep introduces **Mob Stasis**:
-When `truesleep:freeze_mobs` is enabled (default: `ON`), the AI navigation, pathfinding, and attack goals of mobs are paused during sleep.
-
-### Worker Mob Exemption
-Villagers and Allays are classified under `#truesleep:worker_mobs`.
-By default, `truesleep:freeze_workers` is set to `OFF` (`false`), allowing villagers to wander to bed or work stations smoothly during sunset.
+> > 📌 **Aviso sobre el código fuente del repositorio**: La documentación de esta Wiki refleja el **estado actual del código fuente en el repositorio**, que puede incluir confirmaciones recientes no publicadas o características en desarrollo antes de los lanzamientos públicos en CurseForge y Modrinth.
 
 ---
 
-## 🌾 Biological Farm Aging
+## 🛡️ Éxtasis de Mobs (Congelación de IA)
 
-Even while a mob's movement AI is frozen in stasis, **its internal biological clock continues ticking** via `BiologicalStasisHelper`:
+Durante la aceleración temporal hiperrápida, los enemigos hostiles veloces (Zombies, Esqueletos, Creepers) podrían arrasar bases o eliminar a jugadores durmientes antes de que pudieran reaccionar.
 
-### 1. Baby Animal Growth & Breeding Cooldown
-Baby cows, sheep, pigs, chickens, and wolves age up during sleep:
+True Sleep introduce el **Éxtasis de Mobs (Mob Stasis)**:
+Cuando `truesleep:freeze_mobs` está activado (por defecto: `ON`), la navegación por IA, el trazado de rutas y los objetivos de ataque de los mobs quedan en pausa.
+
+### Exención para Criaturas Trabajadoras
+Los aldeanos y los allays se clasifican bajo la etiqueta `#truesleep:worker_mobs`.
+Por defecto, `truesleep:freeze_workers` se mantiene en `OFF` (`false`), permitiendo a los aldeanos caminar suavemente hacia sus camas o puestos de trabajo al atardecer.
+
+---
+
+## 🌾 Envejecimiento Biológico de Granjas
+
+Incluso con la IA de movimiento congelada, **el reloj biológico interno de los animales continúa avanzando** mediante `BiologicalStasisHelper`:
+
+### 1. Crecimiento de Crías y Enfriamiento de Cría
+Las crías de vacas, ovejas, cerdos, pollos y lobos crecen durante el sueño:
 ```java
 if (mob instanceof AgeableMob ageable) {
     int currentAge = ageable.getAge();
@@ -38,32 +38,32 @@ if (mob instanceof AgeableMob ageable) {
 
 ---
 
-### 2. Chicken Egg Laying Timers
-Chicken egg timers decrement by `strideTicks`, allowing egg collection farms to operate seamlessly overnight:
+### 2. Temporizadores de Puesta de Huevos en Gallinas
+Los temporizadores de huevos disminuyen por `strideTicks`, permitiendo que las granjas de huevos funcionen de forma ininterrumpida:
 $$\text{eggTime} = \max(1, \text{eggTime} - \text{strideTicks})$$
 
 ---
 
-### 3. Sheep Wool Regrowth (Natural Grazing Simulation)
-Sheared sheep normally need to perform an eating animation on grass to regrow wool. In stasis, True Sleep simulates grass consumption mathematically:
+### 3. Regeneración de Lana en Ovejas (Simulación de Pastoreo)
+Las ovejas esquiladas normalmente necesitan pastar para recuperar su lana. En éxtasis, True Sleep simula este consumo matemáticamente:
 
 $$\text{grazeChance} = \min\left(1.0, \frac{\text{strideTicks}}{1000.0}\right)$$
 
-If a sheared sheep is standing on a `minecraft:grass_block`, it has a probability $\text{grazeChance}$ per stride to convert the block to `minecraft:dirt` and restore its wool coat (`sheep.setSheared(false)`).
+Si una oveja esquilada está sobre un bloque de `minecraft:grass_block`, tiene una probabilidad $\text{grazeChance}$ por paso de convertirlo en `minecraft:dirt` y recuperar su lana (`sheep.setSheared(false)`).
 
 ---
 
-## 🧪 Potion Effect Progression
+## 🧪 Progresión de Efectos de Pociones
 
-Active potion effects on all living entities progress accurately during sleep:
-* Positive buffs (Strength, Regeneration) and negative debuffs (Poison, Wither) decrement duration by `strideTicks`.
-* True Sleep uses duck typing (`MobEffectInstanceExtensions`) to ensure cascaded hidden effects (such as potion effect upgrades) expire cleanly without infinite loops.
+Los efectos de pociones activos en todas las entidades vivas progresan con precisión durante el sueño:
+* Efectos positivos (Fuerza, Regeneración) y negativos (Veneno, Wither) reducen su duración en `strideTicks`.
+* True Sleep emplea duck typing (`MobEffectInstanceExtensions`) para asegurar que efectos ocultos encadenados expiren limpiamente sin bucles infinitos.
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ Reglas de Juego de Control (GameRules)
 
-* `truesleep:freeze_mobs` (Default: `true`): Pauses hostile and ambient mob movement.
-* `truesleep:freeze_workers` (Default: `false`): Pauses villagers and allays.
-* `truesleep:biological_aging` (Default: `true`): Enables baby growth, egg timers, and wool regrowth.
-* `truesleep:unfreeze_<namespace>_<path>`: Individual unfreeze toggle for any entity type.
+* `truesleep:freeze_mobs` (Predeterminado: `true`): Pausa el movimiento de criaturas hostiles y del entorno.
+* `truesleep:freeze_workers` (Predeterminado: `false`): Pausa a aldeanos y allays.
+* `truesleep:biological_aging` (Predeterminado: `true`): Habilita el crecimiento de crías, puesta de huevos y lana.
+* `truesleep:unfreeze_<namespace>_<path>`: Conmutador de descongelación individual para cualquier tipo de entidad.

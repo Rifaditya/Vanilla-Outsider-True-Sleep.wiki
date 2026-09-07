@@ -1,44 +1,44 @@
-# ⚡ Time Warp & Tick Acceleration Engine
+# ⚡ Mesin Time Warp & Akselerasi Tick
 
-🌐 **Languages**: [[🇺🇸 English|id_id-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔬 How Time Warp Works
-
-The core breakthrough of True Sleep is separating **Physical Server Engine Speed (`engine_tps`)** from **Apparent Virtual Time Speed (`virtual_tps`)**.
-
-Instead of forcing your CPU to execute 1,000 real game ticks per second (which would cause severe server tick lag and disconnects), True Sleep runs the server engine at a stable, configurable rate (default: $50\text{ TPS}$) and advances game time using a mathematical **Stride Multiplier**.
+> > 📌 **Pemberitahuan Sumber Repositori**: Dokumentasi dalam Wiki ini mencerminkan **kondisi kode sumber terkini dalam repositori**, yang mungkin mencakup komit terbaru yang belum dirilis atau fitur dalam pengembangan sebelum rilis publik di CurseForge dan Modrinth.
 
 ---
 
-## 📐 Mathematical Equations & Stride Ratio
+## 🔬 Cara Kerja Mesin Time Warp
 
-### 1. Stride Ratio Formula
-The server calculates how many time ticks to advance per physical engine tick:
+Terobosan utama True Sleep adalah memisahkan **Kecepatan Mesin Server Fisik (`engine_tps`)** dari **Kecepatan Waktu Virtual Semu (`virtual_tps`)**.
+
+Alih-alih memaksa CPU menjalankan 1.000 tick nyata per detik (yang dapat mengakibatkan lag parah dan terputusnya koneksi), True Sleep menjalankan mesin server pada kecepatan stabil yang dapat disesuaikan (default: $50\text{ TPS}$) dan memajukan waktu dunia menggunakan **Pengali Langkah (Stride Multiplier)** matematis.
+
+---
+
+## 📐 Persamaan Matematika & Rasio Langkah (Stride)
+
+### 1. Formula Rasio Langkah (Stride Ratio)
+Server menghitung berapa banyak tick dunia yang dimajukan per tick mesin fisik:
 $$\text{Physical Target} = \min(\text{engine\_tps}, \text{targetRate})$$
 $$\text{Stride} = \max\left(1, \text{round}\left(\frac{\text{targetRate}}{\text{Physical Target}}\right)\right)$$
 
-* **Example with Defaults**:
+* **Contoh dengan Nilai Bawaan**:
   * $\text{engine\_tps} = 50\text{ TPS}$
   * $\text{virtual\_tps} = 1000\text{ TPS}$
-  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ stride}$
-  * **Result**: The server runs at 50 ticks/second, advancing 20 world ticks per physical tick, achieving $1000\text{ TPS}$ apparent speed with only 2.5x normal CPU load!
+  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ langkah}$
+  * **Hasil**: Server berjalan pada 50 tick/detik, memajukan 20 tick dunia per tick fisik, menghasilkan kecepatan semu $1000\text{ TPS}$ hanya dengan 2.5 kali beban CPU normal!
 
 ---
 
-### 2. Smooth Destination Tapering
-When approaching the target wake time ($	ext{dist} < 200\text{ ticks}$), the warp engine decelerates smoothly to prevent abrupt jarring transitions:
+### 2. Perlambatan Halus Menjelang Pagi
+Saat mendekati waktu bangun yang dituju ($\text{dist} < 200\text{ tick}$), mesin warp melambat secara mulus untuk mencegah transisi yang tersentak:
 
 $$\text{progress} = \max\left(0.0, \min\left(1.0, \frac{\text{dist} - 20}{180}\right)\right)$$
 $$\text{targetRate} = 20.0 + (\text{virtual\_tps} - 20.0) \times \text{progress}$$
 
 ---
 
-### 3. 15-Tick Deceleration Wind-Down
-If a player wakes up early (e.g. bed broken, player leaves bed, or damage taken), True Sleep initiates a smooth **15-tick linear wind-down** rather than snapping instantly to 20 TPS:
+### 3. Fase Penghentian Bertahap 15-Tick
+Jika pemain bangun lebih awal (tempat tidur hancur, pemain beranjak bangun, atau terkena damage), True Sleep memulai **perlambatan linear 15-tick** alih-alih langsung anjlok ke 20 TPS:
 
 $$\text{progress} = \frac{\text{decelerateTicks}}{15.0}$$
 $$\text{currentRate} = 20.0 + (\text{lastWarpRate} - 20.0) \times \text{progress}$$
@@ -46,16 +46,16 @@ $$\text{stride} = \max(1, \text{round}(1 + (\text{lastWarpStride} - 1) \times \t
 
 ---
 
-### 4. Random Tick Speed Scaling
-Crop growth, leaf decay, and copper oxidation depend on the vanilla `randomTickSpeed` GameRule. True Sleep dynamically scales this rule during sleep so farms progress in exact 1-to-1 sync:
+### 4. Skalasi Kecepatan Random Tick (randomTickSpeed)
+Pertumbuhan tanaman, pembusukan daun, dan oksidasi tembaga bergantung pada GameRule vanilla `randomTickSpeed`. True Sleep menskalakan aturan ini secara dinamis selama tidur agar tanaman berkembang sinkron 1:1:
 
 $$\text{newRandomSpeed} = \min(500, \text{originalRandomTickSpeed} \times \text{stride})$$
 
 ---
 
-### 5. Monotonic Clock Snapping
-Upon reaching destination wake time, True Sleep snaps the world clock monotonically forward:
+### 5. Penyesuaian Monotonik Jam Dunia
+Setelah mencapai waktu bangun, True Sleep memastikan jam dunia diselaraskan maju secara monotonik:
 $$\text{snappedTime} = \text{currentDay} + \text{wakeTime}$$
 $$\text{if } \text{snappedTime} < \text{currentFull} \implies \text{snappedTime} += 24000L$$
 
-This ensures the world clock never rolls backward, preserving daylight sensor states and time-dependent datapacks.
+Ini menjamin jam dunia tidak akan pernah berputar mundur, melindungi pembacaan sensor cahaya matahari dan datapack berbasis waktu.

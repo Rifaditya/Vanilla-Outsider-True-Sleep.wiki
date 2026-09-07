@@ -1,32 +1,32 @@
-# 💻 Dedicated Brigadier Command Suite (`/truesleep`)
+# 💻 专属 Brigadier 命令套件 (`/truesleep`)
 
-🌐 **Languages**: [[🇺🇸 English|zh_cn-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **代码仓库源码声明**：本 Wiki 中的文档反映了**代码仓库当前的最新源码状态**，可能包含尚未在 CurseForge 和 Modrinth 上发布的开发中功能或最新提交。
 
 ---
 
-## 🌳 Command Tree Hierarchy
+## 🌳 命令树层级结构
 
-True Sleep includes a comprehensive in-game command suite registered under `/truesleep` with full tab-completion and dual-sync config persistence.
+True Sleep 包含一套完整的游戏内命令系统，注册于 `/truesleep` 根节点下，具备完全的 Tab 键自动补全以及与配置文件双向同步的持久化功能。
 
 ```
 /truesleep
-├── [no args] (Overview & current warp state)
-├── help (Display available subcommands)
-├── status (Live diagnostics, stride multiplier, and active rules)
-├── get <setting> (Query a specific rule value)
-├── set <setting> <value> (Update rule and persist to truesleep.json) [Permission Level 2]
-├── reset (Reset all settings to defaults and sync config) [Permission Level 2]
-└── reload (Reload truesleep.json from disk and apply to active world) [Permission Level 2]
+├── [no args]
+├── help
+├── status
+├── get <setting>
+├── set <setting> <value> [Permission Level 2]
+├── reset [Permission Level 2]
+└── reload [Permission Level 2]
 ```
 
 ---
 
-## 📖 Subcommand Reference & Examples
+## 📖 子命令详解与实战范例
 
 ### 1. `/truesleep status`
-Displays live time warp metrics and all active GameRule states:
+实时输出时间曲速运行指标以及所有激活的游戏规则状态：
 ```
 === True Sleep Live Status ===
 • Warp State: ACTIVE (Accelerating)
@@ -47,37 +47,37 @@ Displays live time warp metrics and all active GameRule states:
 ---
 
 ### 2. `/truesleep get <setting>`
-Queries the current value of any setting.
-* **Syntax**: `/truesleep get virtual_tps`
-* **Response**: `[True Sleep] Time Speed (Virtual TPS): 1000 TPS`
+查询任意指定设置项的当前生效数值。
+* **命令语法**：`/truesleep get virtual_tps`
+* **系统响应**：`[True Sleep] Time Speed (Virtual TPS): 1000 TPS`
 
 ---
 
 ### 3. `/truesleep set <setting> <value>`
-Updates a GameRule dynamically and automatically writes the change to `config/truesleep.json`.
-* **Change Time Speed to 250x ($5000\text{ TPS}$)**:
-  ```
-  /truesleep set virtual_tps 5000
-  ```
-* **Allow All-Day Sleeping ($0\text{ ticks}$ threshold)**:
-  ```
-  /truesleep set sleep_threshold 0
-  ```
-* **Wake Up at Noon ($6000\text{ ticks}$)**:
-  ```
-  /truesleep set wake_time 6000
-  ```
-* **Disable Mob Freezing**:
-  ```
-  /truesleep set freeze_mobs false
-  ```
+动态更新游戏规则，并自动将修改持久化写入 `config/truesleep.json` 文件中。
+* **将时间流速提升至 250倍 ($5000\text{ TPS}$)**：
+```
+/truesleep set virtual_tps 5000
+```
+* **允许全天任意时刻入睡（门槛设为 $0\text{ 刻}$）**：
+```
+/truesleep set sleep_threshold 0
+```
+* **设置在正午（$6000\text{ 刻}$）苏醒**：
+```
+/truesleep set wake_time 6000
+```
+* **禁用敌对生物冻结**：
+```
+/truesleep set freeze_mobs false
+```
 
 ---
 
 ### 4. `/truesleep reset`
-Restores all settings to default values and synchronizes `truesleep.json`.
+将所有配置恢复至默认推荐值，并同步更新 `truesleep.json`。
 
 ---
 
 ### 5. `/truesleep reload`
-Reloads `config/truesleep.json` from the filesystem and pushes values to active world GameRules.
+从磁盘重新加载 `config/truesleep.json`，并将最新数值热应用到当前世界生效的游戏规则中。

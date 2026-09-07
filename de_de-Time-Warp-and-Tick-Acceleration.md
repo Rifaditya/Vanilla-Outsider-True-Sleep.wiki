@@ -1,44 +1,44 @@
-# ⚡ Time Warp & Tick Acceleration Engine
+# ⚡ Zeitraffer-Engine & Tick-Beschleunigung
 
-🌐 **Languages**: [[🇺🇸 English|de_de-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔬 How Time Warp Works
-
-The core breakthrough of True Sleep is separating **Physical Server Engine Speed (`engine_tps`)** from **Apparent Virtual Time Speed (`virtual_tps`)**.
-
-Instead of forcing your CPU to execute 1,000 real game ticks per second (which would cause severe server tick lag and disconnects), True Sleep runs the server engine at a stable, configurable rate (default: $50\text{ TPS}$) and advances game time using a mathematical **Stride Multiplier**.
+> > 📌 **Hinweis zum Quellcode des Repositorys**: Die Dokumentation in diesem Wiki spiegelt den **aktuellen Quellcode-Zustand im Repository** wider, der neuere, unveröffentlichte Commits oder Entwicklungsfunktionen vor den öffentlichen Release-Builds auf CurseForge und Modrinth enthalten kann.
 
 ---
 
-## 📐 Mathematical Equations & Stride Ratio
+## 🔬 Funktionsweise des Zeitraffers (Time Warp)
 
-### 1. Stride Ratio Formula
-The server calculates how many time ticks to advance per physical engine tick:
+Der entscheidende Durchbruch von True Sleep liegt in der Entkopplung der **physischen Server-Geschwindigkeit (`engine_tps`)** von der **scheinbaren virtuellen Zeitgeschwindigkeit (`virtual_tps`)**.
+
+Anstatt die CPU zu zwingen, 1.000 echte Spiel-Ticks pro Sekunde abzuarbeiten (was extreme Server-Lags und Timeouts zur Folge hätte), läuft der Server unter True Sleep mit einer stabilen, konfigurierbaren Rate (Standard: $50\text{ TPS}$) und schiebt die Spielzeit mit einem mathematischen **Schrittweiten-Multiplikator (Stride)** voran.
+
+---
+
+## 📐 Mathematische Formeln & Schrittweiten-Verhältnis
+
+### 1. Berechnungsformel für die Schrittweite
+Der Server berechnet, wie viele Weltzeit-Ticks pro physischem Server-Tick vorgerückt werden:
 $$\text{Physical Target} = \min(\text{engine\_tps}, \text{targetRate})$$
 $$\text{Stride} = \max\left(1, \text{round}\left(\frac{\text{targetRate}}{\text{Physical Target}}\right)\right)$$
 
-* **Example with Defaults**:
+* **Beispiel mit Standardeinstellungen**:
   * $\text{engine\_tps} = 50\text{ TPS}$
   * $\text{virtual\_tps} = 1000\text{ TPS}$
-  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ stride}$
-  * **Result**: The server runs at 50 ticks/second, advancing 20 world ticks per physical tick, achieving $1000\text{ TPS}$ apparent speed with only 2.5x normal CPU load!
+  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ Schrittweite}$
+  * **Ergebnis**: Der Server läuft mit 50 Ticks/s und rückt pro Takt 20 Welt-Ticks vor. So wird eine scheinbare Geschwindigkeit von $1000\text{ TPS}$ mit lediglich 2,5-facher normaler CPU-Last erreicht!
 
 ---
 
-### 2. Smooth Destination Tapering
-When approaching the target wake time ($	ext{dist} < 200\text{ ticks}$), the warp engine decelerates smoothly to prevent abrupt jarring transitions:
+### 2. Sanftes Abbremsen vor dem Aufwachen
+Kurz vor Erreichen der Zielaufwachzeit ($\text{dist} < 200\text{ Ticks}$) bremst der Zeitraffer gleichmäßig ab, um ruckartige Übergänge zu verhindern:
 
 $$\text{progress} = \max\left(0.0, \min\left(1.0, \frac{\text{dist} - 20}{180}\right)\right)$$
 $$\text{targetRate} = 20.0 + (\text{virtual\_tps} - 20.0) \times \text{progress}$$
 
 ---
 
-### 3. 15-Tick Deceleration Wind-Down
-If a player wakes up early (e.g. bed broken, player leaves bed, or damage taken), True Sleep initiates a smooth **15-tick linear wind-down** rather than snapping instantly to 20 TPS:
+### 3. 15-Tick-lineares Auslaufen bei vorzeitigem Aufwachen
+Wird das Schlafen vorzeitig unterbrochen (Bett zerstört, Spieler steht auf oder erleidet Schaden), bremst True Sleep in einem sanften **15-Tick-Übergang** ab, statt abrupt auf 20 TPS zurückzufallen:
 
 $$\text{progress} = \frac{\text{decelerateTicks}}{15.0}$$
 $$\text{currentRate} = 20.0 + (\text{lastWarpRate} - 20.0) \times \text{progress}$$
@@ -46,16 +46,16 @@ $$\text{stride} = \max(1, \text{round}(1 + (\text{lastWarpStride} - 1) \times \t
 
 ---
 
-### 4. Random Tick Speed Scaling
-Crop growth, leaf decay, and copper oxidation depend on the vanilla `randomTickSpeed` GameRule. True Sleep dynamically scales this rule during sleep so farms progress in exact 1-to-1 sync:
+### 4. Skalierung der Zufalls-Tick-Geschwindigkeit (randomTickSpeed)
+Pflanzenwachstum, Laubzerfall und Kupferoxidation basieren auf der nativen GameRule `randomTickSpeed`. True Sleep skaliert diese Regel während des Schlafs proportional, damit Farmen exakt 1:1 synchron mitwachsen:
 
 $$\text{newRandomSpeed} = \min(500, \text{originalRandomTickSpeed} \times \text{stride})$$
 
 ---
 
-### 5. Monotonic Clock Snapping
-Upon reaching destination wake time, True Sleep snaps the world clock monotonically forward:
+### 5. Monotone Uhrzeitausrichtung
+Nach Erreichen der Aufwachzeit rastet die Weltzeit streng monoton nach vorne ein:
 $$\text{snappedTime} = \text{currentDay} + \text{wakeTime}$$
 $$\text{if } \text{snappedTime} < \text{currentFull} \implies \text{snappedTime} += 24000L$$
 
-This ensures the world clock never rolls backward, preserving daylight sensor states and time-dependent datapacks.
+Dadurch dreht sich die Weltzeit niemals rückwärts, wodurch Tageslichtsensoren und zeitgesteuerte Datenpakete stabil bleiben.

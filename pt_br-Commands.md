@@ -1,32 +1,32 @@
-# 💻 Dedicated Brigadier Command Suite (`/truesleep`)
+# 💻 Suíte de Comandos Brigadier (`/truesleep`)
 
-🌐 **Languages**: [[🇺🇸 English|pt_br-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **Aviso Legal do Código-Fonte do Repositório**: A documentação nesta Wiki reflete o **estado atual do código-fonte no repositório**, que pode incluir commits recentes não lançados ou recursos em desenvolvimento antes dos lançamentos públicos no CurseForge e Modrinth.
 
 ---
 
-## 🌳 Command Tree Hierarchy
+## 🌳 Hierarquia da Árvore de Comandos
 
-True Sleep includes a comprehensive in-game command suite registered under `/truesleep` with full tab-completion and dual-sync config persistence.
+O True Sleep conta com uma suíte de comandos sob `/truesleep` com autocompletar por Tab e sincronização bidirecional persistente com a configuração.
 
 ```
 /truesleep
-├── [no args] (Overview & current warp state)
-├── help (Display available subcommands)
-├── status (Live diagnostics, stride multiplier, and active rules)
-├── get <setting> (Query a specific rule value)
-├── set <setting> <value> (Update rule and persist to truesleep.json) [Permission Level 2]
-├── reset (Reset all settings to defaults and sync config) [Permission Level 2]
-└── reload (Reload truesleep.json from disk and apply to active world) [Permission Level 2]
+├── [no args]
+├── help
+├── status
+├── get <setting>
+├── set <setting> <value> [Permission Level 2]
+├── reset [Permission Level 2]
+└── reload [Permission Level 2]
 ```
 
 ---
 
-## 📖 Subcommand Reference & Examples
+## 📖 Referência de Subcomandos e Exemplos
 
 ### 1. `/truesleep status`
-Displays live time warp metrics and all active GameRule states:
+Exibe diagnósticos em tempo real da dobra temporal e o estado de todas as GameRules:
 ```
 === True Sleep Live Status ===
 • Warp State: ACTIVE (Accelerating)
@@ -47,37 +47,37 @@ Displays live time warp metrics and all active GameRule states:
 ---
 
 ### 2. `/truesleep get <setting>`
-Queries the current value of any setting.
-* **Syntax**: `/truesleep get virtual_tps`
-* **Response**: `[True Sleep] Time Speed (Virtual TPS): 1000 TPS`
+Consulta o valor atual de qualquer configuração.
+* **Sintaxe**: `/truesleep get virtual_tps`
+* **Resposta**: `[True Sleep] Time Speed (Virtual TPS): 1000 TPS`
 
 ---
 
 ### 3. `/truesleep set <setting> <value>`
-Updates a GameRule dynamically and automatically writes the change to `config/truesleep.json`.
-* **Change Time Speed to 250x ($5000\text{ TPS}$)**:
-  ```
-  /truesleep set virtual_tps 5000
-  ```
-* **Allow All-Day Sleeping ($0\text{ ticks}$ threshold)**:
-  ```
-  /truesleep set sleep_threshold 0
-  ```
-* **Wake Up at Noon ($6000\text{ ticks}$)**:
-  ```
-  /truesleep set wake_time 6000
-  ```
-* **Disable Mob Freezing**:
-  ```
-  /truesleep set freeze_mobs false
-  ```
+Atualiza uma regra dinamicamente e grava a alteração em `config/truesleep.json`.
+* **Aumentar a velocidade do tempo para 250x ($5000\text{ TPS}$)**:
+```
+/truesleep set virtual_tps 5000
+```
+* **Permitir dormir a qualquer momento (limite de $0\text{ ticks}$)**:
+```
+/truesleep set sleep_threshold 0
+```
+* **Acordar ao meio-dia ($6000\text{ ticks}$)**:
+```
+/truesleep set wake_time 6000
+```
+* **Desativar o congelamento de criaturas**:
+```
+/truesleep set freeze_mobs false
+```
 
 ---
 
 ### 4. `/truesleep reset`
-Restores all settings to default values and synchronizes `truesleep.json`.
+Restaura todos os padrões recomendados e sincroniza `truesleep.json`.
 
 ---
 
 ### 5. `/truesleep reload`
-Reloads `config/truesleep.json` from the filesystem and pushes values to active world GameRules.
+Recarrega `config/truesleep.json` do disco e atualiza as GameRules ativas no mundo.

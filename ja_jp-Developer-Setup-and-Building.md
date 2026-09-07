@@ -1,61 +1,60 @@
-# 🛠️ Developer Setup & Gradle Building Guide
+# 🛠️ 開発者環境の構築とGradleビルド手順
 
-🌐 **Languages**: [[🇺🇸 English|ja_jp-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🏗️ Environment Prerequisites
-
-Building True Sleep from source requires the following toolchains:
-
-1. **Java Development Kit (JDK)**: JDK 25 or higher (e.g., Eclipse Temurin 25 or GraalVM 25).
-2. **Git**: Version 2.40+.
-3. **IDE**: IntelliJ IDEA 2026.1+ or VS Code with Java Extension Pack.
+> > 📌 **リポジトリソースコードに関する免責事項**: このWikiのドキュメントは**リポジトリ内の現在のソースコードの状態**を反映しており、CurseForgeおよびModrinthでの公式リリース前の最新コミットや開発中の機能が含まれている場合があります。
 
 ---
 
-## 📥 Cloning the Repository
+## 🏗️ 開発環境の前提条件
+
+True Sleepのソースコードからビルドするには以下の環境が必要です：
+
+1. **Java Development Kit (JDK)**: JDK 25 以上（Eclipse Temurin 25 や GraalVM 25 を推奨）。
+2. **Git**: バージョン 2.40+。
+3. **IDE**: IntelliJ IDEA 2026.1+ または Java Extension Pack 導入済み VS Code。
+
+---
+
+## 📥 リポジトリのクローン手順
 
 ```bash
-# Clone the main True Sleep repository
 git clone https://github.com/Rifaditya/Vanilla-Outsider-True-Sleep.git
 cd Vanilla-Outsider-True-Sleep
 ```
 
 ---
 
-## 🔨 Gradle Build Instructions
+## 🔨 Gradleビルド手順
 
-True Sleep uses Fabric Loom with Gradle 9.3+ under daemonless builds.
+True SleepはFabric LoomおよびGradle 9.3+を採用しており、常駐デーモンを使用しない `--no-daemon` 規約に従います。
 
-### 1. Compile and Package JAR
+### 1. コンパイルおよびJARファイルの生成
 ```bash
 ./gradlew build --no-daemon
 ```
-The compiled mod JAR and sources JAR will be generated in `build/libs/`:
+ビルドされたMOD本体のJARおよびソースコードJARは `build/libs/` に生成されます：
 * `vanilla-outsider-true-sleep-1.3.22+26.2.jar`
 * `vanilla-outsider-true-sleep-1.3.22+26.2-sources.jar`
 
-### 2. Run Headless Unit Tests
+### 2. ヘッドレス単体テストの実行
 ```bash
 ./gradlew test --no-daemon
 ```
 
-### 3. Launch Development Client
+### 3. 開発用テストクライアントの起動
 ```bash
 ./gradlew runClient --no-daemon
 ```
 
-### 4. Launch Dedicated Development Server
+### 4. 開発用テスト専用サーバーの起動
 ```bash
 ./gradlew runServer --no-daemon
 ```
 
 ---
 
-## 📐 Project Structure Map
+## 📐 プロジェクト構成マップ
 
 ```
 Vanilla-Outsider-True-Sleep/

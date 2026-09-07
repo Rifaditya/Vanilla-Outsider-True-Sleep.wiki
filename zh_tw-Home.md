@@ -1,6 +1,6 @@
-# ⏱️ Vanilla Outsider: True Sleep Wiki
+# ⏱️ Vanilla Outsider: 真實睡眠 (True Sleep) Wiki
 
-🌐 **Languages**: [[🇺🇸 English|zh_tw-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
 <div align="center">
 
@@ -15,80 +15,80 @@
 
 ---
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **程式碼儲存庫原始碼聲明**：本 Wiki 中的文件反映了**程式碼儲存庫目前的最新原始碼狀態**，可能包含尚未在 CurseForge 和 Modrinth 上發布的開發中功能或最新提交。
 
 ---
 
-## 🧭 Master Documentation Portal
+## 🧭 主文件導覽門戶
 
-Welcome to the official technical documentation for **Vanilla Outsider: True Sleep**, an advanced world simulation mod developed under the **Vanilla Outsider (VO)** design philosophy.
+歡迎查閱 **Vanilla Outsider: 真實睡眠 (True Sleep)** 官方技術文件。本專案是遵循 **Vanilla Outsider (VO)** 原版外延設計哲學打造的高級世界模擬模組。
 
-In vanilla Minecraft, sleeping skips the night instantly by advancing the world clock from dusk to dawn in 0 ticks ($100\text{ ticks}$ fade). While convenient, this instantly halts background world simulation: furnaces freeze mid-smelt, crops and baby animals pause growth, and potions fail to progress.
+在原版 Minecraft 中，睡眠是透過在 0 個遊戲刻內將世界時鐘從黃昏跳轉到清晨來瞬間跳過黑夜（伴隨 $100\text{ ticks}$ 的淡入淡出畫面）。這種設計雖然簡單，但會瞬間強行暫停整個後台世界的模擬進程：熔爐燒煉半途凍結、農作物與幼年動物停滯生長、釀造台藥水進度停擺。
 
-**True Sleep replaces the vanilla instant time skip with an ultra-smooth, continuous server tick acceleration engine (Time Warp)**. Time accelerates smoothly up to 50x–250x speed while keeping the entire living world active, complete with machine acceleration, biological farm aging, and seamless celestial sky rendering.
+**True Sleep 用極致絲滑、連續運行的伺服器 Tick 加速引擎（時間曲速 Time Warp）徹底取代了原版的瞬間跳過機制**。遊戲時間以高達 50倍～250倍 的速度平滑加速，同時保持整個生機勃勃的世界正常運轉——擁有機器多倍 Tick 推進、農場生物學自然生長，以及無縫銜接的電影級天體日月星辰渲染。
 
 ---
 
-## 🌟 Core Subsystem Matrix
+## 🌟 核心子系統矩陣
 
-| Subsystem | Technical Description | Reference Page |
+| 子系統 | 技術描述 | 參考頁面 |
 | :--- | :--- | :--- |
-| **⚡ Time Warp & Stride Acceleration** | Dynamically scales server tick rate and time stride ($20\text{ to }100{,}000\text{ Virtual TPS}$) with smooth 15-tick deceleration wind-downs. | [[Time Warp & Tick Acceleration|zh_tw-Time-Warp-and-Tick-Acceleration]] |
-| **🔥 Machine & Hopper Acceleration** | Multi-ticks furnaces, smokers, brewing stands, beehives, and coupled hoppers to match warp speed. | [[Machine & Hopper Acceleration|zh_tw-Machine-and-Hopper-Acceleration]] |
-| **🐑 Mob Stasis & Biological Aging** | Freezes dangerous mob pathfinding while simulating baby animal growth, egg timers, and sheep grass grazing. | [[Mob Stasis & Biological Aging|zh_tw-Mob-Stasis-and-Biological-Aging]] |
-| **🥖 Sleep Hunger & Drown Immunity** | Simulates natural sleep food exhaustion ($\text{safety floor at } 6\text{ hunger}$) and pulmonary oxygen stasis. | [[Sleep Hunger & Drown Immunity|zh_tw-Sleep-Hunger-and-Drown-Immunity]] |
-| **🌌 Celestial Sky & Cinematics** | Eliminates screen blackouts and applies angular interpolation lerp ($0.35\text{ factor}$) for sun/moon time-lapses. | [[Celestial Sky & Client Cinematics|zh_tw-Celestial-Sky-and-Client-Cinematics]] |
-| **🎛️ Dynamic GameRules** | Fully configurable namespaced GameRules in `truesleep:config` and per-mob unfreeze rules in `truesleep:mob_settings`. | [[GameRules Reference|zh_tw-GameRules]] |
-| **💻 Dedicated Brigadier Command** | Full `/truesleep` command suite (`status`, `get`, `set`, `reset`, `reload`) with Gamemaster permissions. | [[Command Suite|zh_tw-Commands]] |
-| **⚙️ Config GUI & ModMenu** | JSON configuration (`truesleep.json`), Cloth Config integration, and hot-reloading capabilities. | [[Configuration & GUI|zh_tw-Configuration]] |
-| **🏷️ Data-Driven Tag Extension** | Extensible datapack tags `#truesleep:accelerated_machines` and `#truesleep:worker_mobs`. | [[API & Data Tags|zh_tw-API-and-Tags]] |
+| **⚡ 時間曲速與跨步加速** | 動態調整伺服器 Tick 率與時間跨步（$20\text{ 至 }100{,}000\text{ Virtual TPS}$），並配備絲滑的 15 刻緩衝減速。 | [[時間曲速與Tick加速引擎|zh_tw-Time-Warp-and-Tick-Acceleration]] |
+| **🔥 機器與漏斗加速** | 對熔爐、煙燻爐、高爐、釀造台、蜂箱及相連漏斗執行多倍 Tick 推進以匹配曲速。 | [[機器與漏斗加速|zh_tw-Machine-and-Hopper-Acceleration]] |
+| **🐑 生物停滯與農場老化** | 凍結危險敵對生物尋路，同時真實模擬幼年動物成長、下蛋計時與羊吃草恢復羊毛。 | [[生物停滯與農場老化|zh_tw-Mob-Stasis-and-Biological-Aging]] |
+| **🥖 睡眠飢餓消耗與溺水免疫** | 模擬睡眠時的自然食物消耗（最低保護底線為 $6\text{ 點飢餓值}$），並提供水下呼吸肺部停滯保護。 | [[睡眠飢餓消耗與溺水免疫|zh_tw-Sleep-Hunger-and-Drown-Immunity]] |
+| **🌌 天體平滑與客戶端電影級天空** | 消除全黑遮罩，利用角插值演算法（$0.35\text{ 平滑因子}$）實現日月星辰的平滑縮時攝影效果。 | [[天體平滑與客戶端電影級天空|zh_tw-Celestial-Sky-and-Client-Cinematics]] |
+| **🎛️ 動態遊戲規則 (GameRules)** | 完全可配置的命名空間規則，涵蓋 `truesleep:config` 及各生物專屬的 `truesleep:mob_settings` 解凍規則。 | [[命名空間GameRules參考|zh_tw-GameRules]] |
+| **💻 專屬 Brigadier 指令** | 完整的 `/truesleep` 指令套件（`status`、`get`、`set`、`reset`、`reload`），支援管理員權限。 | [[Brigadier指令套件 (/truesleep)|zh_tw-Commands]] |
+| **⚙️ 設定介面與 ModMenu** | JSON 設定檔 (`truesleep.json`)、Cloth Config 客戶端介面支援與熱重載功能。 | [[設定與圖形介面 (GUI)|zh_tw-Configuration]] |
+| **🏷️ 資料驅動標籤擴充** | 可自訂的資料包標籤：`#truesleep:accelerated_machines` 與 `#truesleep:worker_mobs`。 | [[API與資料驅動標籤擴充|zh_tw-API-and-Tags]] |
 
 ---
 
-## 🚀 Quick Start & Survival Guide
+## 🚀 快速上手與生存指南
 
-### 1. Installation
-1. Install **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`).
-2. Download `vanilla-outsider-true-sleep-1.3.22+26.2.jar` (or matching game version build).
-3. Ensure required dependency **Dasik Library** (`>=1.8.0`) is installed in `.minecraft/mods`.
-4. Launch Minecraft using **Java 25+** (or Java 21 for 1.21.x / Java 17 for 1.20.1).
+### 1. 安裝步驟
+1. 安裝 **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`)。
+2. 下載 `vanilla-outsider-true-sleep-1.3.22+26.2.jar`（或對應遊戲版本的建置檔案）。
+3. 確保前置依賴庫 **Dasik Library** (`>=1.8.0`) 已放置在 `.minecraft/mods` 目錄中。
+4. 使用 **Java 25+** 啟動 Minecraft（1.21.x 請使用 Java 21，1.20.1 請使用 Java 17）。
 
-### 2. In-Game Usage
-1. Right-click any Bed when time reaches `12542 ticks` (Sunset/Night).
-2. Instead of a pitch-black screen, you remain in-world as the night flies by in a smooth cinematic time-lapse!
-3. Watch the moon and stars arc gracefully across the sky while your furnaces smelt ores at hyperspeed.
-4. Wake up at sunrise (`0 ticks`) feeling refreshed, ready for breakfast.
+### 2. 遊戲內使用
+1. 當時間達到 `12542 ticks`（日落/黃昏）後，右鍵點擊任意床鋪進入睡眠。
+2. 告別原版的死黑螢幕，你將留在世界中，以令人震撼的電影級縮時攝影目睹黑夜飛速流逝！
+3. 觀察月亮與繁星在天空中劃過優美的弧線，與此同時你的熔爐正以超光速冶煉礦石。
+4. 清晨日出（`0 ticks`）準時醒來，神清氣爽地迎接嶄新的一天。
 
 ---
 
-## 📚 Complete Wiki Navigation Index
+## 📚 完整 Wiki 導覽目錄
 
 ```
 True Sleep Wiki Root
 ├── 🧭 Compatibility & Lifecycle
-│   ├── Multi-Era Version Matrix --------------> [[Version Compatibility|zh_tw-Version-Compatibility]]
-│   ├── Developer Setup & Gradle Builds --------> [[Developer Setup & Building|zh_tw-Developer-Setup-and-Building]]
-│   └── Troubleshooting & FAQ ------------------> [[Troubleshooting & FAQ|zh_tw-Troubleshooting-and-FAQ]]
+│   ├── [[版本相容性與生命週期矩陣|zh_tw-Version-Compatibility]]
+│   ├── [[開發者環境與建置指南|zh_tw-Developer-Setup-and-Building]]
+│   └── [[故障排除與常見問題 (FAQ)|zh_tw-Troubleshooting-and-FAQ]]
 ├── 🎮 Core Gameplay Mechanics
-│   ├── Time Warp & Stride Acceleration -------> [[Time Warp & Tick Acceleration|zh_tw-Time-Warp-and-Tick-Acceleration]]
-│   ├── Machine & Hopper Acceleration ----------> [[Machine & Hopper Acceleration|zh_tw-Machine-and-Hopper-Acceleration]]
-│   ├── Mob Stasis & Biological Aging ----------> [[Mob Stasis & Biological Aging|zh_tw-Mob-Stasis-and-Biological-Aging]]
-│   ├── Sleep Hunger & Drown Immunity ----------> [[Sleep Hunger & Drown Immunity|zh_tw-Sleep-Hunger-and-Drown-Immunity]]
-│   └── Celestial Sky & Client Cinematics ------> [[Celestial Sky & Client Cinematics|zh_tw-Celestial-Sky-and-Client-Cinematics]]
+│   ├── [[時間曲速與Tick加速引擎|zh_tw-Time-Warp-and-Tick-Acceleration]]
+│   ├── [[機器與漏斗加速|zh_tw-Machine-and-Hopper-Acceleration]]
+│   ├── [[生物停滯與農場老化|zh_tw-Mob-Stasis-and-Biological-Aging]]
+│   ├── [[睡眠飢餓消耗與溺水免疫|zh_tw-Sleep-Hunger-and-Drown-Immunity]]
+│   └── [[天體平滑與客戶端電影級天空|zh_tw-Celestial-Sky-and-Client-Cinematics]]
 ├── 🎛️ Administration & Configuration
-│   ├── Namespaced GameRules Registry ----------> [[GameRules Reference|zh_tw-GameRules]]
-│   ├── Brigadier Command Suite (/truesleep) ---> [[Command Suite|zh_tw-Commands]]
-│   ├── JSON Config & Cloth Config GUI ---------> [[Configuration & GUI|zh_tw-Configuration]]
-│   └── Data-Driven Tags & Addon APIs ----------> [[API & Data Tags|zh_tw-API-and-Tags]]
+│   ├── [[命名空間GameRules參考|zh_tw-GameRules]]
+│   ├── [[Brigadier指令套件 (/truesleep)|zh_tw-Commands]]
+│   ├── [[設定與圖形介面 (GUI)|zh_tw-Configuration]]
+│   └── [[API與資料驅動標籤擴充|zh_tw-API-and-Tags]]
 └── 💻 Technical Architecture
-    ├── Mixin Dissection & Class Map -----------> [[Architecture & Mixins|zh_tw-Architecture-and-Mixins]]
-    └── Bed Chat Hider Synergy -----------------> [[Celestial Sky & Client Cinematics|zh_tw-Celestial-Sky-and-Client-Cinematics]]
+    ├── [[架構解析與Mixin系統|zh_tw-Architecture-and-Mixins]]
+    └── [[天體平滑與客戶端電影級天空|zh_tw-Celestial-Sky-and-Client-Cinematics]]
 ```
 
 ---
 
-## 📜 Credits & License
+## 📜 開發與開源協議
 
-* **Architect & Developer**: **Dasik (Rifaditya)**
-* **Collection**: **Vanilla Outsider (VO)**
-* **License**: **GNU General Public License v3.0 (GPLv3)**
+* **架構師與首席開發者**：**Dasik (Rifaditya)**
+* **所屬作品集**：**Vanilla Outsider (VO)**
+* **開源許可證**：**GNU General Public License v3.0 (GPLv3)**

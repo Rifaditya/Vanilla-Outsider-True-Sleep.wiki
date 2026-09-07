@@ -1,16 +1,16 @@
-# ⚙️ Configuration & Graphical Interface (GUI)
+# ⚙️ Configuración e Interfaz Gráfica (GUI)
 
-🌐 **Languages**: [[🇺🇸 English|es_es-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **Aviso sobre el código fuente del repositorio**: La documentación de esta Wiki refleja el **estado actual del código fuente en el repositorio**, que puede incluir confirmaciones recientes no publicadas o características en desarrollo antes de los lanzamientos públicos en CurseForge y Modrinth.
 
 ---
 
-## 📄 JSON Configuration File (`truesleep.json`)
+## 📄 Archivo de Configuración JSON (`truesleep.json`)
 
-True Sleep persists its global configuration in `.minecraft/config/truesleep.json`.
+True Sleep almacena su configuración global en `.minecraft/config/truesleep.json`.
 
-When creating a new world or launching a dedicated server, this file acts as the **Global Template** for initializing world GameRules.
+Al crear un nuevo mundo o arrancar un servidor dedicado, este archivo actúa como **Plantilla Global** para inicializar las GameRules del mundo.
 
 ```json
 {
@@ -31,14 +31,14 @@ When creating a new world or launching a dedicated server, this file acts as the
 
 ---
 
-## 🎨 Optional Graphical Interface (Cloth Config & ModMenu)
+## 🎨 Interfaz Gráfica Opcional (Cloth Config y ModMenu)
 
-True Sleep provides full optional client GUI integration:
+True Sleep ofrece una integración gráfica completa y opcional para el cliente:
 
-1. **ModMenu Integration**: Adds a **Settings** button in the ModMenu mod list screen.
-2. **Cloth Config Screen**:
-   * **General Settings Category**: Performance Limit, Time Speed, Sleep Threshold, Wake Time.
-   * **Mechanics Category**: Drown Immunity, Freeze Mobs, Freeze Villagers, Accelerate Machines, Accelerate Hoppers, Biological Aging, Sleep Hunger.
+1. **Integración con ModMenu**: Añade un botón de **Ajustes** en la lista de mods de ModMenu.
+2. **Pantalla de Cloth Config**:
+   * **Ajustes Generales**: Límite de Rendimiento, Velocidad Temporal, Umbral de Sueño, Hora de Despertar.
+   * **Mecánicas**: Inmunidad al Ahogamiento, Congelar Mobs, Congelar Aldeanos, Acelerar Máquinas, Acelerar Tolvas, Envejecimiento Biológico, Hambre al Dormir.
 
-### Zero Server-Crash Architecture
-GUI classes are safely gated behind client entrypoints (`truesleep.client.mixins.json` and `ModMenuIntegration`), ensuring dedicated servers run with 100% stability without requiring client GUI libraries.
+### Arquitectura Segura Contra Caídas del Servidor
+Las clases de la GUI están protegidas tras puntos de entrada exclusivos de cliente (`truesleep.client.mixins.json` y `ModMenuIntegration`), garantizando que los servidores dedicados funcionen con un 100% de estabilidad sin librerías gráficas.

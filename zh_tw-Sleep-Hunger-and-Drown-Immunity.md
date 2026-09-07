@@ -1,27 +1,27 @@
-# 🥖 Sleep Hunger & Drown Immunity
+# 🥖 睡眠飢餓消耗與水下溺水免疫
 
-🌐 **Languages**: [[🇺🇸 English|zh_tw-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **程式碼儲存庫原始碼聲明**：本 Wiki 中的文件反映了**程式碼儲存庫目前的最新原始碼狀態**，可能包含尚未在 CurseForge 和 Modrinth 上發布的開發中功能或最新提交。
 
 ---
 
-## 🥐 Sleep Hunger Drain Mechanics
+## 🥐 睡眠飢餓消耗機制
 
-Sleeping overnight in real life burns calories; waking up in Minecraft should naturally make you ready for breakfast.
+在現實生活中，整夜的睡眠同樣會消耗人體熱量；而在 Minecraft 中，清晨醒來自然產生進食需求更貼近真實生存體驗。
 
-When `truesleep:sleep_hunger` is enabled (default: `ON`), sleeping players experience a subtle, balanced food exhaustion drain during time warp.
+當啟用 `truesleep:sleep_hunger` 規則（預設：`ON`）時，正在就寢的玩家在時間加速期間會經歷微妙且平衡的食物疲勞消耗。
 
-### 📐 Food Exhaustion Equation
-$$\text{exhaustion} = \text{strideTicks} \times 0.0008\text{ food exhaustion points}$$
+### 📐 食物疲勞度計算公式
+$$\text{exhaustion} = \text{strideTicks} \times 0.0008\text{ 點食物疲勞消耗}$$
 
-* Over a standard $10{,}000\text{-tick}$ night ($12542 \to 24000$), total exhaustion is:
-  $$\text{Total Exhaustion} = 10000 \times 0.0008 = 8.0\text{ points} = 2.0\text{ hunger points (1 drumstick)}$$
-* If sleeping through a full $12{,}000\text{-tick}$ cycle, you will consume approximately $3.0\text{ to }4.0\text{ hunger points}$.
+* 在常規的 $10{,}000\text{ 刻}$ 完整夜晚（$12542 \to 24000$）中，累計疲勞度為：
+$$\text{總疲勞度} = 10000 \times 0.0008 = 8.0\text{ 點} = 2.0\text{ 點飢餓值 (1 個雞腿)}$$
+* 若睡滿 $12{,}000\text{ 刻}$ 的超長晝夜週期，大約僅會消耗 $3.0\text{ 至 }4.0\text{ 點飢餓值}$。
 
-### 🛡️ Starvation Safety Floor
-True Sleep will **NEVER starve a sleeping player to death**.
-The drain automatically halts when the player's food level reaches **6 points (3 drumsticks)**:
+### 🛡️ 絕對防飢餓致死安全底線
+True Sleep **絕不會讓正在睡眠的玩家因飢餓而受到任何傷害甚至死亡**。
+當玩家的飢餓值下降到 **6 點（3 個雞腿）** 時，飢餓消耗將自動徹底停止：
 
 ```java
 if (player.getFoodData().getFoodLevel() <= 6) return;
@@ -29,14 +29,14 @@ if (player.getFoodData().getFoodLevel() <= 6) return;
 
 ---
 
-## 🫧 Pulmonary Stasis (Drown Immunity)
+## 🫧 肺部呼吸停滯（水下溺水免疫）
 
-In vanilla Minecraft, placing a bed underwater or getting submerged by flowing water while sleeping causes rapid oxygen loss, resulting in drowning damage and forced bed ejection.
+在原版 Minecraft 中，如果在水下放置床鋪或就寢時被流動水淹沒，氧氣值會迅速歸零，導致窒息掉血並被強制踢出床鋪。
 
-When `truesleep:drown_immunity` is enabled (default: `ON`), True Sleep activates **Pulmonary Stasis**:
-* Intercepts `Entity.baseTick()` for sleeping players.
-* Refills air supply continuously to `getMaxAirSupply()` ($300\text{ air ticks}$).
-* Allows players to enjoy scenic underwater base naps without drowning!
+當啟用 `truesleep:drown_immunity`（預設：`ON`）時，True Sleep 將啟動 **肺部呼吸停滯保護 (Pulmonary Stasis)**：
+* 針對睡眠中的玩家精準攔截 `Entity.baseTick()`。
+* 持續將空氣值充滿至最大容量 `getMaxAirSupply()`（$300\text{ 刻}$ 空氣上限）。
+* 讓玩家可以安心在風景優美的海底基地中享受愜意的小憩，再也無需擔心窒息溺水！
 
 ```java
 if (serverLevel.getGameRules().get(TrueSleepRules.DROWN_IMMUNITY)) {
@@ -46,9 +46,9 @@ if (serverLevel.getGameRules().get(TrueSleepRules.DROWN_IMMUNITY)) {
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ 控制遊戲規則 (GameRules)
 
-| GameRule | Type | Default | Description |
+| 遊戲規則 | 類型 | 預設值 | 功能說明 |
 | :--- | :--- | :--- | :--- |
-| `truesleep:sleep_hunger` | Boolean | `true` | Simulates natural sleep food exhaustion down to 6 food points. |
-| `truesleep:drown_immunity` | Boolean | `true` | Prevents drowning damage while resting underwater. |
+| `truesleep:sleep_hunger` | Boolean | `true` | 模擬睡眠時的自然食物消耗，最低保護下限為 6 點飢餓值。 |
+| `truesleep:drown_immunity` | Boolean | `true` | 防止玩家在水下就寢時受到溺水窒息傷害。 |

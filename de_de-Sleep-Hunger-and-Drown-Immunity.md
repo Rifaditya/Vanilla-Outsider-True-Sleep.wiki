@@ -1,27 +1,27 @@
-# 🥖 Sleep Hunger & Drown Immunity
+# 🥖 Schlaf-Hunger & Ertrinkungsimmunität
 
-🌐 **Languages**: [[🇺🇸 English|de_de-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **Hinweis zum Quellcode des Repositorys**: Die Dokumentation in diesem Wiki spiegelt den **aktuellen Quellcode-Zustand im Repository** wider, der neuere, unveröffentlichte Commits oder Entwicklungsfunktionen vor den öffentlichen Release-Builds auf CurseForge und Modrinth enthalten kann.
 
 ---
 
-## 🥐 Sleep Hunger Drain Mechanics
+## 🥐 Mechanik des nächtlichen Kalorienverbrauchs
 
-Sleeping overnight in real life burns calories; waking up in Minecraft should naturally make you ready for breakfast.
+Auch im echten Leben verbrennt der Körper im Schlaf Kalorien; morgens hungrig aufzuwachen, passt perfekt in ein immersives Überlebensspiel.
 
-When `truesleep:sleep_hunger` is enabled (default: `ON`), sleeping players experience a subtle, balanced food exhaustion drain during time warp.
+Wenn `truesleep:sleep_hunger` aktiviert ist (Standard: `ON`), erfahren schlafende Spieler während des Zeitraffers einen dezenten, ausgewogenen Nahrungsabzug.
 
-### 📐 Food Exhaustion Equation
-$$\text{exhaustion} = \text{strideTicks} \times 0.0008\text{ food exhaustion points}$$
+### 📐 Berechnungsformel für Nahrungserschöpfung
+$$\text{exhaustion} = \text{strideTicks} \times 0.0008\text{ Erschöpfungspunkte}$$
 
-* Over a standard $10{,}000\text{-tick}$ night ($12542 \to 24000$), total exhaustion is:
-  $$\text{Total Exhaustion} = 10000 \times 0.0008 = 8.0\text{ points} = 2.0\text{ hunger points (1 drumstick)}$$
-* If sleeping through a full $12{,}000\text{-tick}$ cycle, you will consume approximately $3.0\text{ to }4.0\text{ hunger points}$.
+* Über eine reguläre Nacht von $10{,}000\text{ Ticks}$ ($12542 \to 24000$) beträgt die Gesamterschöpfung:
+$$\text{Gesamterschöpfung} = 10000 \times 0.0008 = 8.0\text{ Punkte} = 2.0\text{ Hungerpunkte (1 Keule)}$$
+* Bei einem vollständigen Zyklus von $12{,}000\text{ Ticks}$ werden lediglich $3.0\text{ bis }4.0\text{ Hungerpunkte}$ verbraucht.
 
-### 🛡️ Starvation Safety Floor
-True Sleep will **NEVER starve a sleeping player to death**.
-The drain automatically halts when the player's food level reaches **6 points (3 drumsticks)**:
+### 🛡️ Schutzgrenze gegen Verhungern
+True Sleep lässt schlafende Spieler **NIEMALS verhungern**.
+Der Nahrungsverbrauch stoppt automatisch, sobald der Hungerbalken **6 Punkte (3 Keulen)** erreicht:
 
 ```java
 if (player.getFoodData().getFoodLevel() <= 6) return;
@@ -29,14 +29,14 @@ if (player.getFoodData().getFoodLevel() <= 6) return;
 
 ---
 
-## 🫧 Pulmonary Stasis (Drown Immunity)
+## 🫧 Lungenstasis (Ertrinkungsimmunität)
 
-In vanilla Minecraft, placing a bed underwater or getting submerged by flowing water while sleeping causes rapid oxygen loss, resulting in drowning damage and forced bed ejection.
+Im Standard-Minecraft führt ein Bett unter Wasser zu raschem Sauerstoffverlust, Ertrinkungsschaden und dem Hinauswurf aus dem Bett.
 
-When `truesleep:drown_immunity` is enabled (default: `ON`), True Sleep activates **Pulmonary Stasis**:
-* Intercepts `Entity.baseTick()` for sleeping players.
-* Refills air supply continuously to `getMaxAirSupply()` ($300\text{ air ticks}$).
-* Allows players to enjoy scenic underwater base naps without drowning!
+Ist `truesleep:drown_immunity` aktiv (Standard: `ON`), schaltet True Sleep die **Lungenstasis** ein:
+* Fängt `Entity.baseTick()` für schlafende Spieler ab.
+* Füllt die Atemluft kontinuierlich auf das Maximum `getMaxAirSupply()` ($300\text{ Ticks}$) auf.
+* Ermöglicht entspanntes Schlafen in Unterwasserbasen mit Ausblick auf das Riff!
 
 ```java
 if (serverLevel.getGameRules().get(TrueSleepRules.DROWN_IMMUNITY)) {
@@ -46,9 +46,9 @@ if (serverLevel.getGameRules().get(TrueSleepRules.DROWN_IMMUNITY)) {
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ Steuernde GameRules
 
-| GameRule | Type | Default | Description |
+| GameRule | Typ | Standard | Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `truesleep:sleep_hunger` | Boolean | `true` | Simulates natural sleep food exhaustion down to 6 food points. |
-| `truesleep:drown_immunity` | Boolean | `true` | Prevents drowning damage while resting underwater. |
+| `truesleep:sleep_hunger` | Boolean | `true` | Simuliert nächtlichen Hunger bis zur Grenze von 6 Punkten. |
+| `truesleep:drown_immunity` | Boolean | `true` | Verhindert Ertrinken bei Betten unter Wasser. |

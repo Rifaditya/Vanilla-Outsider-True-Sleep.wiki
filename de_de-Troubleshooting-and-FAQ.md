@@ -1,34 +1,34 @@
-# ❓ Troubleshooting & Frequently Asked Questions (FAQ)
+# ❓ Fehlerbehebung & Häufig gestellte Fragen (FAQ)
 
-🌐 **Languages**: [[🇺🇸 English|de_de-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔍 Common Issues & Solutions
-
-### Q1: The night takes too long to pass. How do I make it faster?
-* **Answer**: Increase the **Virtual TPS** (`Time Speed`).
-  Use command: `/truesleep set virtual_tps 5000` (or adjust in Cloth Config).
-  * Do **NOT** raise `engine_tps` to speed up the night; keep `engine_tps` between 40–60 so the CPU does not work harder than necessary.
+> > 📌 **Hinweis zum Quellcode des Repositorys**: Die Dokumentation in diesem Wiki spiegelt den **aktuellen Quellcode-Zustand im Repository** wider, der neuere, unveröffentlichte Commits oder Entwicklungsfunktionen vor den öffentlichen Release-Builds auf CurseForge und Modrinth enthalten kann.
 
 ---
 
-### Q2: Why are my villagers not moving during sunset?
-* **Answer**: Villagers and allays are unfrozen by default (`freeze_workers: false`). If they are paused, verify that `truesleep:freeze_workers` is set to `false`.
+## 🔍 Häufige Probleme & Lösungen
+
+### Q1: Die Nacht vergeht zu langsam. Wie kann ich sie beschleunigen?
+* **Antwort**: Erhöhe die **Virtual TPS** (`Zeitgeschwindigkeit`).
+  Befehl: `/truesleep set virtual_tps 5000` (oder im Cloth Config Menü einstellen).
+  * Erhöhe **NICHT** die `engine_tps`, um die Nacht zu beschleunigen; belasse `engine_tps` bei 40–60 für optimale CPU-Entlastung.
 
 ---
 
-### Q3: My modded machines are not speeding up during sleep.
-* **Answer**: True Sleep automatically detects standard machine patterns (`furnace`, `smelter`, `generator`, `crusher`, `alloy`). For custom block entities with non-standard names, add their ID to the datapack tag `#truesleep:accelerated_machines`. See [[API & Data Tags|de_de-API-and-Tags]].
+### Q2: Warum bewegen sich Dorfbewohner bei Sonnenuntergang nicht?
+* **Antwort**: Dorfbewohner und Allays sind standardmäßig entfrostet (`freeze_workers: false`). Prüfe, ob `truesleep:freeze_workers` versehentlich auf `true` steht.
 
 ---
 
-### Q4: Can players sleep through thunderstorms?
-* **Answer**: Yes! Vanilla bed logic allows sleeping during storms regardless of time of day. True Sleep accelerates thunderstorm time and clears the weather upon awakening.
+### Q3: Mod-Maschinen beschleunigen beim Schlafen nicht.
+* **Antwort**: True Sleep erkennt bekannte Muster automatisch (`furnace`, `smelter`, `generator`, `crusher`, `alloy`). Bei unüblichen Block-IDs trage die ID in das Datapack-Tag `#truesleep:accelerated_machines` ein. Siehe [[API & Datengesteuerte Tags|de_de-API-and-Tags]]。
 
 ---
 
-### Q5: Does True Sleep work on multiplayer dedicated servers?
-* **Answer**: Absolutely. In multiplayer, True Sleep activates when enough players are sleeping (governed by vanilla's `playersSleepingPercentage` GameRule). All players on the server experience the smooth fast-forward time warp together!
+### Q4: Kann man bei Gewitter auch tagsüber schlafen?
+* **Antwort**: Ja! Minecraft erlaubt das Schlafen bei Gewitter zu jeder Zeit. True Sleep beschleunigt das Unwetter und sorgt beim Aufwachen für klaren Himmel.
+
+---
+
+### Q5: Funktioniert True Sleep auf dedizierten Multiplayer-Servern?
+* **Antwort**: Absolut. Auf Servern aktiviert sich True Sleep, sobald genügend Spieler schlafen (geregelt durch `playersSleepingPercentage`). Alle Spieler erleben den Zeitraffer gemeinsam synchron!

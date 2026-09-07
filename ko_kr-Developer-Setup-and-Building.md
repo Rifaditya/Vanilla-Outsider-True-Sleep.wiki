@@ -1,61 +1,60 @@
-# 🛠️ Developer Setup & Gradle Building Guide
+# 🛠️ 개발자 환경 설정 및 Gradle 빌드 가이드
 
-🌐 **Languages**: [[🇺🇸 English|ko_kr-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🏗️ Environment Prerequisites
-
-Building True Sleep from source requires the following toolchains:
-
-1. **Java Development Kit (JDK)**: JDK 25 or higher (e.g., Eclipse Temurin 25 or GraalVM 25).
-2. **Git**: Version 2.40+.
-3. **IDE**: IntelliJ IDEA 2026.1+ or VS Code with Java Extension Pack.
+> > 📌 **저장소 소스 코드 고지 사항**: 이 위키의 문서는 CurseForge 및 Modrinth의 공개 릴리스 빌드에 앞서 최근 릴리스되지 않은 커밋 또는 개발 기능을 포함할 수 있는 **저장소의 현재 소스 코드 상태**를 반영합니다.
 
 ---
 
-## 📥 Cloning the Repository
+## 🏗️ 개발 환경 사전 준비 요구사항
+
+소스 코드로부터 True Sleep을 빌드하려면 다음 도구 체인이 필요합니다:
+
+1. **Java Development Kit (JDK)**: JDK 25 이상 (Eclipse Temurin 25 또는 GraalVM 25 권장).
+2. **Git**: 버전 2.40+.
+3. **IDE**: IntelliJ IDEA 2026.1+ 또는 Java Extension Pack이 설치된 VS Code.
+
+---
+
+## 📥 소스 코드 저장소 복제 (Clone)
 
 ```bash
-# Clone the main True Sleep repository
 git clone https://github.com/Rifaditya/Vanilla-Outsider-True-Sleep.git
 cd Vanilla-Outsider-True-Sleep
 ```
 
 ---
 
-## 🔨 Gradle Build Instructions
+## 🔨 Gradle 빌드 명령어 안내
 
-True Sleep uses Fabric Loom with Gradle 9.3+ under daemonless builds.
+True Sleep은 Fabric Loom과 Gradle 9.3+를 기반으로 하며 데몬 없는 빌드(`--no-daemon`) 규정을 준수합니다.
 
-### 1. Compile and Package JAR
+### 1. 컴파일 및 모드 JAR 패키징
 ```bash
 ./gradlew build --no-daemon
 ```
-The compiled mod JAR and sources JAR will be generated in `build/libs/`:
+컴파일된 모드 바이너리 JAR 및 소스 JAR은 `build/libs/` 폴더에 생성됩니다:
 * `vanilla-outsider-true-sleep-1.3.22+26.2.jar`
 * `vanilla-outsider-true-sleep-1.3.22+26.2-sources.jar`
 
-### 2. Run Headless Unit Tests
+### 2. 헤드리스 단위 테스트 실행
 ```bash
 ./gradlew test --no-daemon
 ```
 
-### 3. Launch Development Client
+### 3. 개발용 클라이언트 실행 및 테스트
 ```bash
 ./gradlew runClient --no-daemon
 ```
 
-### 4. Launch Dedicated Development Server
+### 4. 개발용 전용 서버 실행 및 테스트
 ```bash
 ./gradlew runServer --no-daemon
 ```
 
 ---
 
-## 📐 Project Structure Map
+## 📐 프로젝트 소스 코드 디렉터리 맵
 
 ```
 Vanilla-Outsider-True-Sleep/

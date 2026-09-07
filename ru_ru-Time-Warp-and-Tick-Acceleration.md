@@ -1,44 +1,44 @@
-# ⚡ Time Warp & Tick Acceleration Engine
+# ⚡ Искривление времени и Движок ускорения тиков
 
-🌐 **Languages**: [[🇺🇸 English|ru_ru-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔬 How Time Warp Works
-
-The core breakthrough of True Sleep is separating **Physical Server Engine Speed (`engine_tps`)** from **Apparent Virtual Time Speed (`virtual_tps`)**.
-
-Instead of forcing your CPU to execute 1,000 real game ticks per second (which would cause severe server tick lag and disconnects), True Sleep runs the server engine at a stable, configurable rate (default: $50\text{ TPS}$) and advances game time using a mathematical **Stride Multiplier**.
+> > 📌 **Отказ от ответственности за исходный код**: Документация в этой Вики отражает **текущее состояние исходного кода в репозитории**, которое может включать недавние невыпущенные коммиты или разрабатываемые функции до публичных релизов на CurseForge и Modrinth.
 
 ---
 
-## 📐 Mathematical Equations & Stride Ratio
+## 🔬 Принцип работы деформации времени
 
-### 1. Stride Ratio Formula
-The server calculates how many time ticks to advance per physical engine tick:
+Главный прорыв True Sleep — разделение **физической скорости движка (`engine_tps`)** и **кажущейся виртуальной скорости времени (`virtual_tps`)**.
+
+Вместо того чтобы заставлять процессор выполнять 1000 реальных тиков в секунду (что приведет к сильным лагам и разрывам связи), True Sleep запускает сервер с фиксированной стабильной частотой (по умолчанию: $50\text{ TPS}$) и продвигает игровое время с помощью математического **множителя шага (Stride)**.
+
+---
+
+## 📐 Математические уравнения и коэффициент шага
+
+### 1. Формула коэффициента шага
+Сервер вычисляет, на сколько тиков продвинуть мир за один физический такт:
 $$\text{Physical Target} = \min(\text{engine\_tps}, \text{targetRate})$$
 $$\text{Stride} = \max\left(1, \text{round}\left(\frac{\text{targetRate}}{\text{Physical Target}}\right)\right)$$
 
-* **Example with Defaults**:
+* **Пример со значениями по умолчанию**:
   * $\text{engine\_tps} = 50\text{ TPS}$
   * $\text{virtual\_tps} = 1000\text{ TPS}$
-  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ stride}$
-  * **Result**: The server runs at 50 ticks/second, advancing 20 world ticks per physical tick, achieving $1000\text{ TPS}$ apparent speed with only 2.5x normal CPU load!
+  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ множитель шага}$
+  * **Итог**: Сервер работает со скоростью 50 тиков/с, пропуская 20 тиков мира за физический такт, достигая иллюзии $1000\text{ TPS}$ всего при 2.5-кратной нагрузке на ЦП!
 
 ---
 
-### 2. Smooth Destination Tapering
-When approaching the target wake time ($	ext{dist} < 200\text{ ticks}$), the warp engine decelerates smoothly to prevent abrupt jarring transitions:
+### 2. Плавное замедление при приближении к рассвету
+При приближении ко времени пробуждения ($\text{dist} < 200\text{ тиков}$) движок плавно замедляется, чтобы не допустить резкого визуального скачка:
 
 $$\text{progress} = \max\left(0.0, \min\left(1.0, \frac{\text{dist} - 20}{180}\right)\right)$$
 $$\text{targetRate} = 20.0 + (\text{virtual\_tps} - 20.0) \times \text{progress}$$
 
 ---
 
-### 3. 15-Tick Deceleration Wind-Down
-If a player wakes up early (e.g. bed broken, player leaves bed, or damage taken), True Sleep initiates a smooth **15-tick linear wind-down** rather than snapping instantly to 20 TPS:
+### 3. 15-тиковое плавное завершение ускорения
+Если игрок просыпается раньше времени (кровать сломана, игрок встал или получил урон), True Sleep выполняет плавное **линейное 15-тиковое замедление**, а не сбрасывает скорость мгновенно:
 
 $$\text{progress} = \frac{\text{decelerateTicks}}{15.0}$$
 $$\text{currentRate} = 20.0 + (\text{lastWarpRate} - 20.0) \times \text{progress}$$
@@ -46,16 +46,16 @@ $$\text{stride} = \max(1, \text{round}(1 + (\text{lastWarpStride} - 1) \times \t
 
 ---
 
-### 4. Random Tick Speed Scaling
-Crop growth, leaf decay, and copper oxidation depend on the vanilla `randomTickSpeed` GameRule. True Sleep dynamically scales this rule during sleep so farms progress in exact 1-to-1 sync:
+### 4. Масштабирование скорости случайных тиков (randomTickSpeed)
+Рост растений, опадание листвы и окисление меди зависят от ванильного правила `randomTickSpeed`. True Sleep пропорционально масштабирует его во время сна, синхронизируя фермы с бегом времени 1-к-1:
 
 $$\text{newRandomSpeed} = \min(500, \text{originalRandomTickSpeed} \times \text{stride})$$
 
 ---
 
-### 5. Monotonic Clock Snapping
-Upon reaching destination wake time, True Sleep snaps the world clock monotonically forward:
+### 5. Монотонное выравнивание мировых часов
+По достижении времени пробуждения часы мира строго монотонно выравниваются вперед:
 $$\text{snappedTime} = \text{currentDay} + \text{wakeTime}$$
 $$\text{if } \text{snappedTime} < \text{currentFull} \implies \text{snappedTime} += 24000L$$
 
-This ensures the world clock never rolls backward, preserving daylight sensor states and time-dependent datapacks.
+Это гарантирует, что время никогда не пойдет вспять, предотвращая сбои датчиков дневного света и датапаков.

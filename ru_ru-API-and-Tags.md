@@ -1,20 +1,20 @@
-# 🏷️ API & Data-Driven Tag Extension
+# 🏷️ API и Расширение через теги данных
 
-🌐 **Languages**: [[🇺🇸 English|ru_ru-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 📦 Data-Driven Tags
-
-Datapack creators and addon mod developers can customize True Sleep's machine and entity behaviors without writing Java code.
+> > 📌 **Отказ от ответственности за исходный код**: Документация в этой Вики отражает **текущее состояние исходного кода в репозитории**, которое может включать недавние невыпущенные коммиты или разрабатываемые функции до публичных релизов на CurseForge и Modrinth.
 
 ---
 
-### 1. Accelerated Machines Tag (`#truesleep:accelerated_machines`)
-* **Tag File**: `data/truesleep/tags/block_entity_type/accelerated_machines.json`
-* **Purpose**: Declares block entity types that receive multi-tick acceleration during sleep.
+## 📦 Теги данных (Data-Driven Tags)
+
+Создатели датапаков и разработчики аддонов могут настраивать поведение машин и существ без написания Java-кода.
+
+---
+
+### 1. Тег ускоряемых машин (`#truesleep:accelerated_machines`)
+* **Путь к файлу тега**: `data/truesleep/tags/block_entity_type/accelerated_machines.json`
+* **Назначение**: Объявляет типы тайл-энтити, получающие мульти-тики во время сна.
 
 ```json
 {
@@ -35,9 +35,9 @@ Datapack creators and addon mod developers can customize True Sleep's machine an
 
 ---
 
-### 2. Worker Mobs Tag (`#truesleep:worker_mobs`)
-* **Tag File**: `data/truesleep/tags/entity_type/worker_mobs.json`
-* **Purpose**: Declares entity types governed by the `truesleep:freeze_workers` GameRule instead of global `freeze_mobs`.
+### 2. Тег мирных тружеников (`#truesleep:worker_mobs`)
+* **Путь к файлу тега**: `data/truesleep/tags/entity_type/worker_mobs.json`
+* **Назначение**: Объявляет типы мобов, регулируемые правилом `truesleep:freeze_workers` вместо глобального `freeze_mobs`.
 
 ```json
 {
@@ -52,9 +52,9 @@ Datapack creators and addon mod developers can customize True Sleep's machine an
 
 ---
 
-## 💻 Developer Java Hooks
+## 💻 Java-хуки для разработчиков
 
-### 1. `TimeWarpManager` Static Accessor
+### 1. Статический доступ к `TimeWarpManager`
 ```java
 import net.vanillaoutsider.truesleep.logic.TimeWarpManager;
 
@@ -65,7 +65,7 @@ boolean isWarping = TimeWarpManager.get().isWarping();
 long stride = TimeWarpManager.get().getStride();
 ```
 
-### 2. Potion Effect Aging Interface
+### 2. Интерфейс прогресса эффектов зелий
 ```java
 import net.vanillaoutsider.truesleep.MobEffectInstanceExtensions;
 

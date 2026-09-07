@@ -1,44 +1,44 @@
-# 🔥 Machine & Hopper Acceleration
+# 🔥 Accélération des Machines et Entonnoirs
 
-🌐 **Languages**: [[🇺🇸 English|fr_fr-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## ⚙️ Overview & Mechanical Problem
-
-When world time is accelerated by a factor of $\text{Stride} \times$ during sleep, standard block entity tickers (furnaces, brewing stands, smokers) would normally only tick once per physical engine tick.
-
-Without compensation, a furnace would only smelt $2.5\times$ faster during sleep instead of matching the full $50\times$ or $250\times$ celestial time-lapse.
-
-**True Sleep solves this by intercepting `Level.tickBlockEntities()` and executing multi-tick bursts on verified production machines and coupled hoppers**.
+> > 📌 **Avertissement concernant le code source du dépôt** : La documentation de ce Wiki reflète **l'état actuel du code source dans le dépôt**, qui peut inclure des commits récents non publiés ou des fonctionnalités en cours de développement avant les versions publiques sur CurseForge et Modrinth.
 
 ---
 
-## 🏭 Accelerated Production Machines
+## ⚙️ Vue d'Ensemble & Défi Mécanique
 
-True Sleep checks every ticking block entity against the `#truesleep:accelerated_machines` tag and cached string patterns:
+Lorsque le temps du monde est accéléré d'un facteur $\text{Stride} \times$ pendant le sommeil, les blocs à entités classiques (fourneaux, alambics, fumoirs) ne s'actualisent normalement qu'une fois par tick serveur physique.
 
-| Block Entity | Vanilla Namespace ID | Acceleration Behavior |
+Sans compensation, un fourneau ne cuirait que $2.5\times$ plus vite, accusant un décalage flagrant avec l'accéléré céleste de $50\times$ à $250\times$.
+
+**True Sleep résout ce problème en interceptant `Level.tickBlockEntities()` pour appliquer des salves de multi-ticks aux machines de production et entonnoirs associés**.
+
+---
+
+## 🏭 Machines de Production Accélérées
+
+True Sleep vérifie chaque entité de bloc active par rapport à la balise `#truesleep:accelerated_machines` et des modèles en cache :
+
+| Entité de Bloc | Identifiant Vanille | Comportement d'Accélération |
 | :--- | :--- | :--- |
-| **Furnace** | `minecraft:furnace` | Smelts items and consumes fuel $N\times$ faster per engine tick. |
-| **Blast Furnace** | `minecraft:blast_furnace` | Smelts ores and metal items at hyperspeed. |
-| **Smoker** | `minecraft:smoker` | Cooks food at hyperspeed. |
-| **Brewing Stand** | `minecraft:brewing_stand` | Brews potions and consumes blaze powder at hyperspeed. |
-| **Campfire** | `minecraft:campfire` | Cooks up to 4 food items simultaneously at hyperspeed. |
-| **Soul Campfire** | `minecraft:soul_campfire` | Cooks food items at hyperspeed with soul fire particles. |
-| **Beehive / Bee Nest** | `minecraft:beehive`, `minecraft:bee_nest` | Matures honey levels at matching warp rates. |
-| **Modded Tech Machines** | Auto-detected (generators, smelters, crushers, grinders) | Multi-ticks modded processing machines automatically! |
+| **Fourneau (Furnace)** | `minecraft:furnace` | Cuit les objets et consomme le combustible $N\times$ plus vite par tick. |
+| **Haut Fourneau (Blast Furnace)** | `minecraft:blast_furnace` | Fond les minerais et métaux à vitesse maximale. |
+| **Fumoir (Smoker)** | `minecraft:smoker` | Cuit les aliments à une cadence ultra-rapide. |
+| **Alambic (Brewing Stand)** | `minecraft:brewing_stand` | Distille les potions et consomme la poudre de blaze en accéléré. |
+| **Feu de Camp (Campfire)** | `minecraft:campfire` | Cuit jusqu'à 4 aliments simultanément à vive allure. |
+| **Feu de Camp des Âmes (Soul Campfire)** | `minecraft:soul_campfire` | Cuit les aliments à haute vitesse avec des flammes d'âmes. |
+| **Ruche / Nid d'Abeilles (Beehive)** | `minecraft:beehive`, `minecraft:bee_nest` | Le miel mûrit en parfaite synchronisation avec le temps accéléré. |
+| **Machines Technologiques de Mods** | Détection auto (générateurs, broyeurs, fonderies) | Accélère automatiquement les machines de traitement des mods tiers ! |
 
 ---
 
-## 🚰 Intelligent Hopper Coupling
+## 🚰 Couplage Intelligent des Entonnoirs
 
-Accelerating furnaces without accelerating their input/output hoppers causes bottlenecks: a furnace smelting 20 items per second would starve because a vanilla hopper only pushes 1 item every 8 ticks.
+Accélérer les fourneaux sans leurs entonnoirs d'entrée/sortie créerait un goulot d'étranglement : un fourneau traitant 20 objets/s serait privé de ressources car un entonnoir vanille ne pousse qu'un objet tous les 8 ticks.
 
-True Sleep implements **Coupling Verification**:
-A hopper is accelerated **only if it is directly coupled to a production machine** (either pointing into it or feeding from above):
+True Sleep intègre une **Vérification de Couplage (Coupling Verification)** :
+Un entonnoir est accéléré **uniquement s'il est directement connecté à une machine de production** (alimentant la machine ou extrayant par le bas) :
 
 ```
        [ Input Chest ]
@@ -56,12 +56,12 @@ A hopper is accelerated **only if it is directly coupled to a production machine
        [ Output Chest ]
 ```
 
-### Safety Decoupling
-Hoppers not connected to production machines (such as item sorters, dropper clocks, or storage conduits) tick at normal speed to prevent chunk overload or lag spikes.
+### Découplage de Sécurité
+Les entonnoirs non reliés à des machines productives (trieurs d'objets, circuits redstone ou tuyauteries de stockage) tournent à vitesse normale pour éviter tout lag.
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ Règles de Jeu Régulatrices (GameRules)
 
-* `truesleep:accelerate_machines` (Default: `true`): Toggles machine multi-ticking.
-* `truesleep:accelerate_hoppers` (Default: `true`): Toggles coupled hopper multi-ticking.
+* `truesleep:accelerate_machines` (Par défaut : `true`) : Active ou désactive le multi-ticking des machines.
+* `truesleep:accelerate_hoppers` (Par défaut : `true`) : Active ou désactive le multi-ticking des entonnoirs couplés.

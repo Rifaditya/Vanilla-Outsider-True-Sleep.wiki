@@ -1,49 +1,49 @@
-# 🌌 Celestial Sky & Client Cinematics
+# 🌌 天体スムーズ補間とクライアントシネマティックスカイ
 
-🌐 **Languages**: [[🇺🇸 English|ja_jp-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🎬 Cinematic Visual Overhaul
-
-In vanilla Minecraft, sleeping triggers a full-screen black overlay (`extractSleepOverlay()`), blinding the player until morning arrives.
-
-**True Sleep completely removes the black overlay**, allowing you to witness the fast-forward celestial motion of the sun, moon, clouds, and stars in real time!
+> > 📌 **リポジトリソースコードに関する免責事項**: このWikiのドキュメントは**リポジトリ内の現在のソースコードの状態**を反映しており、CurseForgeおよびModrinthでの公式リリース前の最新コミットや開発中の機能が含まれている場合があります。
 
 ---
 
-## 📐 Celestial Angular Smoothing (Lerp)
+## 🎬 映画のようなシネマティック視覚表現
 
-When the server accelerates from 20 TPS to 50 TPS with 20x stride, the vanilla client's received world clock packets jump in discrete steps. Without smoothing, the sun and moon would appear to stutter across the sky.
+バニラのMinecraftでは、ベッドに入ると全画面が黒いオーバーレイ (`extractSleepOverlay()`) で覆われ、朝になるまで視界が完全に遮られます。
 
-True Sleep injects a client-side angular interpolation filter into `SkyRenderer.extractRenderState()`:
+**True Sleepは画面の暗転を完全に撤廃**し、太陽、月、流れる雲、満天の星空が目の前を超高速で駆け抜ける美しいタイムラプスをリアルタイムで観賞できます！
 
-### Mathematical Lerp Equation
+---
+
+## 📐 天体角度のスムーズ線形補間 (Lerp)
+
+サーバーが50 TPSかつ20倍ストライドで動作している時、クライアントが受信するワールド時間パケットは飛び飛びになります。補間処理を行わない場合、太陽や月が空をカクカクと不自然に移動してしまいます。
+
+True Sleepはクライアント側の `SkyRenderer.extractRenderState()` に高精度な角度線形補間フィルターを注入しています：
+
+### 角度線形補間 (Lerp) の数式モデル
 $$\Delta\theta = \text{normalize}(\text{targetAngle} - \text{lastVisualAngle})$$
 $$\text{sunAngle} = \text{lastVisualAngle} + \Delta\theta \times 0.35$$
 $$\text{moonAngle} = \text{sunAngle} + \pi$$
 $$\text{starAngle} = \text{sunAngle}$$
 
-* A smoothing factor of **$0.35$** provides an optimal balance between high responsiveness and buttery-smooth celestial motion at 60–240 FPS.
+* スムージング係数 **0.35** により、60〜240 FPSの高リフレッシュレート環境でも遅延を感じさせない吸い付くような滑らかさを実現しています。
 
 ---
 
-## 🤫 Warden Vibration Suppression
+## 🤫 ウォーデン (Warden) 音響振動ミュート抑制
 
-The Warden and Sculk Sensors detect player movements, item usages, and block events via `GameEvent` vibrations.
+ウォーデンやスカルクセンサーは、プレイヤーの動きやブロック変化を `GameEvent` 音響振動として検知します。
 
-During high-speed time warps, thousands of accelerated ticks could generate massive vibration traffic, causing Warden anger spikes and server lag.
+超高速タイムワープ中、無数の加速ティックが膨大な振動イベントを誘発し、ウォーデンの怒りゲージが急上昇してサーバーラグを招く危険があります。
 
-True Sleep mixins into `VibrationSystem$Listener.handleGameEvent()`:
-* Automatically suppresses all game event vibrations during active time warp.
-* Prevents accidental Warden awakenings while players sleep safely in deep dark outposts.
+True Sleepは `VibrationSystem$Listener.handleGameEvent()` をMixin拡張しています：
+* タイムワープが稼働している間、すべてのゲームイベント音響振動を完全自動で抑制・消音。
+* ディープダークの拠点などで就寝中に、ウォーデンが誤って召喚・覚醒される事故を防ぎます。
 
 ---
 
-## 🤝 Synergy with Bed Chat Hider
+## 🤝 姉妹MOD「Bed Chat Hider」との究極の連携
 
-For the ultimate clean time-lapse experience, pair True Sleep with companion mod **[[Bed Chat Hider|https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider]]**:
-* Adds a **"Hide Chat"** toggle next to "Leave Bed".
-* Clears all chat messages and typing boxes for an unobstructed panoramic sleeping view!
+タイムラプスの視界を遮るチャット欄を消去したい場合は、コンパニオンMOD **[Bed Chat Hider](https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider)** の併用を推奨します：
+* * 「ベッドから出る」ボタンの隣に **「チャットを隠す」** 切り替えボタンを配置。
+* * チャット履歴と入力バーを瞬時に非表示にし、視界いっぱいに夜空の絶景を楽しめます！

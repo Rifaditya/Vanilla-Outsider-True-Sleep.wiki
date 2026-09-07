@@ -1,20 +1,20 @@
-# 🏷️ API & Data-Driven Tag Extension
+# 🏷️ API 与数据驱动标签扩展
 
-🌐 **Languages**: [[🇺🇸 English|zh_cn-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 📦 Data-Driven Tags
-
-Datapack creators and addon mod developers can customize True Sleep's machine and entity behaviors without writing Java code.
+> > 📌 **代码仓库源码声明**：本 Wiki 中的文档反映了**代码仓库当前的最新源码状态**，可能包含尚未在 CurseForge 和 Modrinth 上发布的开发中功能或最新提交。
 
 ---
 
-### 1. Accelerated Machines Tag (`#truesleep:accelerated_machines`)
-* **Tag File**: `data/truesleep/tags/block_entity_type/accelerated_machines.json`
-* **Purpose**: Declares block entity types that receive multi-tick acceleration during sleep.
+## 📦 数据驱动标签体系
+
+数据包作者与附属模组开发者无需编写 Java 代码，即可深度自定义 True Sleep 的机器与生物行为。
+
+---
+
+### 1. 加速机器标签 (`#truesleep:accelerated_machines`)
+* **标签文件路径**：`data/truesleep/tags/block_entity_type/accelerated_machines.json`
+* **核心作用**：声明在睡眠曲速推进期间获得多倍 Tick 加速的方块实体类型。
 
 ```json
 {
@@ -35,9 +35,9 @@ Datapack creators and addon mod developers can customize True Sleep's machine an
 
 ---
 
-### 2. Worker Mobs Tag (`#truesleep:worker_mobs`)
-* **Tag File**: `data/truesleep/tags/entity_type/worker_mobs.json`
-* **Purpose**: Declares entity types governed by the `truesleep:freeze_workers` GameRule instead of global `freeze_mobs`.
+### 2. 工作生物标签 (`#truesleep:worker_mobs`)
+* **标签文件路径**：`data/truesleep/tags/entity_type/worker_mobs.json`
+* **核心作用**：声明受 `truesleep:freeze_workers` 游戏规则管辖的生物类型，而非受制于全局 `freeze_mobs`。
 
 ```json
 {
@@ -52,9 +52,9 @@ Datapack creators and addon mod developers can customize True Sleep's machine an
 
 ---
 
-## 💻 Developer Java Hooks
+## 💻 开发者 Java 代码钩子
 
-### 1. `TimeWarpManager` Static Accessor
+### 1. `TimeWarpManager` 静态访问器
 ```java
 import net.vanillaoutsider.truesleep.logic.TimeWarpManager;
 
@@ -65,7 +65,7 @@ boolean isWarping = TimeWarpManager.get().isWarping();
 long stride = TimeWarpManager.get().getStride();
 ```
 
-### 2. Potion Effect Aging Interface
+### 2. 药水状态效果老化推进接口
 ```java
 import net.vanillaoutsider.truesleep.MobEffectInstanceExtensions;
 

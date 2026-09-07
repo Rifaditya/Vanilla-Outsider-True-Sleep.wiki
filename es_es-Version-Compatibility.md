@@ -1,35 +1,35 @@
-# 🗺️ Version Compatibility & Multi-Era Lifecycle Matrix
+# 🗺️ Compatibilidad de versiones y Matriz del ciclo de vida
 
-🌐 **Languages**: [[🇺🇸 English|es_es-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🏛️ 1 Jar 1 Version Operating Standard
-
-True Sleep strictly enforces the **1 Jar 1 Version Policy**: every targeted Minecraft version receives its own dedicated compiled JAR built natively against that version's Loom toolchain and bytecode.
-
-Under the **Mandatory Multi-Version Lifecycle Mandate**, no supported version is ever retired, abandoned, or deprecated without explicit notice.
+> > 📌 **Aviso sobre el código fuente del repositorio**: La documentación de esta Wiki refleja el **estado actual del código fuente en el repositorio**, que puede incluir confirmaciones recientes no publicadas o características en desarrollo antes de los lanzamientos públicos en CurseForge y Modrinth.
 
 ---
 
-## 📊 Comprehensive Minecraft Version Matrix
+## 🏛️ Estándar Operativo «1 Jar 1 Version» (Un JAR por Versión)
 
-| Minecraft Anchor | Release Era | Java Toolchain | Build Tooling | Mod Version Tag | Runtime Status |
+True Sleep aplica estrictamente la política **«1 Jar 1 Version»**: cada versión objetivo de Minecraft cuenta con su propio archivo JAR compilado de forma nativa frente a la cadena de herramientas Loom y el código de bytes de dicha versión.
+
+Bajo el **Mandato Obligatorio del Ciclo de Vida Multiversión**, ninguna versión compatible es jamás retirada, abandonada o discontinuada sin previo aviso explícito.
+
+---
+
+## 📊 Matriz Completa de Versiones de Minecraft
+
+| Ancla de Minecraft | Era de Lanzamiento | Toolchain de Java | Herramientas de Build | Etiqueta de Versión | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **MC 26.3** | Modern Lead | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.23+26.3` | 🟢 Active Production |
-| **MC 26.2** | Modern Predecessor | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.22+26.2` | 🟢 Active Production |
-| **MC 26.1 / 26.1.2** | Modern Anchor | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.22+26.1.2` | 🟢 Active Production |
-| **MC 1.21.11** | Winter Drop | Java 21 (`release = 21`) | Loom 1.15-SNAPSHOT | `1.1.2+1.21.11` | 🟡 Maintained Archive |
-| **MC 1.21.1** | Transitional Early | Java 21 (`release = 21`) | Loom 1.10+ | `1.1.2+1.21.1` | 🟡 Maintained Archive |
-| **MC 1.20.1** | Legacy Anchor | Java 17 (`release = 17`) | Loom 1.4+, Gradle 8.x | `1.0.3+1.20.1` | 🟡 Maintained Archive |
+| **MC 26.3** | Modern Lead | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.23+26.3` | 🟢 Producción Activa |
+| **MC 26.2** | Modern Predecessor | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.22+26.2` | 🟢 Producción Activa |
+| **MC 26.1 / 26.1.2** | Modern Anchor | Java 25+ (`release = 25`) | Loom 1.15+, Gradle 9.3+ | `1.3.22+26.1.2` | 🟢 Producción Activa |
+| **MC 1.21.11** | Winter Drop | Java 21 (`release = 21`) | Loom 1.15-SNAPSHOT | `1.1.2+1.21.11` | 🟡 Archivo Mantenido |
+| **MC 1.21.1** | Transitional Early | Java 21 (`release = 21`) | Loom 1.10+ | `1.1.2+1.21.1` | 🟡 Archivo Mantenido |
+| **MC 1.20.1** | Legacy Anchor | Java 17 (`release = 17`) | Loom 1.4+, Gradle 8.x | `1.0.3+1.20.1` | 🟡 Archivo Mantenido |
 
 ---
 
-## 🛡️ ModVersionGuard Safety Verification
+## 🛡️ Verificación de Seguridad ModVersionGuard
 
-To protect persistent world saves and player data attachments from classloader mismatches or corrupted API states, True Sleep executes zero-dependency bytecode verification during `onInitialize()`:
+Para proteger las partidas guardadas y los datos adjuntos de los jugadores contra desajustes del cargador de clases o estados de API corruptos, True Sleep ejecuta una verificación de bytecode sin dependencias durante `onInitialize()`:
 
 ```java
 public class TrueSleep implements ModInitializer {
@@ -48,18 +48,18 @@ public class TrueSleep implements ModInitializer {
 }
 ```
 
-### Knot ClassLoader Resolution
-The verification uses `Thread.currentThread().getContextClassLoader()` to resolve vanilla runtime classes through Fabric's Knot classloader. If an incompatible game engine is detected, startup halts immediately with an explanatory diagnostic message before any chunk or entity data can be altered.
+### Resolución mediante el ClassLoader Knot
+La verificación utiliza `Thread.currentThread().getContextClassLoader()` para resolver clases de vanilla a través del cargador Knot de Fabric. Si se detecta un entorno incompatible, el arranque se detiene de inmediato con un mensaje de diagnóstico antes de que se altere ningún dato del mundo.
 
 ---
 
-## 📦 Dependency Matrix
+## 📦 Matriz de Dependencias
 
-| Dependency | Minimum Version | Required / Optional | Purpose |
+| Dependencia | Versión Mínima | Obligatorio / Opcional | Propósito |
 | :--- | :--- | :--- | :--- |
-| **Fabric Loader** | `>=0.16.10` | **Required** | Mod loading and mixin transformation. |
-| **Java Runtime** | `>=25` (26.x) / `>=21` (1.21) / `>=17` (1.20) | **Required** | Core JVM execution environment. |
-| **Fabric API** | `*` (Open Lower Bound) | **Required** | Command registration and event hooks. |
-| **Dasik Library** | `>=1.8.0` | **Required** | Dynamic GameRule engine & social system throttling. |
-| **Cloth Config** | `*` | Optional | In-game configuration graphical interface. |
-| **ModMenu** | `*` | Optional | Mod list integration and settings button. |
+| **Fabric Loader** | `>=0.16.10` | **Obligatorio** | Carga de mods y transformación de Mixins. |
+| **Java Runtime** | `>=25` (26.x) / `>=21` (1.21) / `>=17` (1.20) | **Obligatorio** | Entorno de ejecución JVM principal. |
+| **Fabric API** | `*` (Open Lower Bound) | **Obligatorio** | Registro de comandos y eventos del ciclo de vida. |
+| **Dasik Library** | `>=1.8.0` | **Obligatorio** | Motor de GameRules dinámicas y regulación. |
+| **Cloth Config** | `*` | Opcional | Interfaz gráfica de configuración dentro del juego. |
+| **ModMenu** | `*` | Opcional | Integración en la lista de mods y botón de ajustes. |

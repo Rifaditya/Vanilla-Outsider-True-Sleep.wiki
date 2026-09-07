@@ -1,30 +1,30 @@
-# 🐑 Mob Stasis & Biological Aging
+# 🐑 Стазис мобов и Биологическое старение ферм
 
-🌐 **Languages**: [[🇺🇸 English|ru_ru-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🛡️ Mob Stasis (Freezing)
-
-During hyperspeed time warps, fast-moving hostile mobs (Zombies, Skeletons, Creepers) could overwhelm bases or attack sleeping players before they could react.
-
-True Sleep introduces **Mob Stasis**:
-When `truesleep:freeze_mobs` is enabled (default: `ON`), the AI navigation, pathfinding, and attack goals of mobs are paused during sleep.
-
-### Worker Mob Exemption
-Villagers and Allays are classified under `#truesleep:worker_mobs`.
-By default, `truesleep:freeze_workers` is set to `OFF` (`false`), allowing villagers to wander to bed or work stations smoothly during sunset.
+> > 📌 **Отказ от ответственности за исходный код**: Документация в этой Вики отражает **текущее состояние исходного кода в репозитории**, которое может включать недавние невыпущенные коммиты или разрабатываемые функции до публичных релизов на CurseForge и Modrinth.
 
 ---
 
-## 🌾 Biological Farm Aging
+## 🛡️ Стазис мобов (Заморозка AI)
 
-Even while a mob's movement AI is frozen in stasis, **its internal biological clock continues ticking** via `BiologicalStasisHelper`:
+Во время сверхбыстрой деформации времени быстро перемещающиеся враги (зомби, скелеты, криперы) могли бы заполонить базу или атаковать спящих игроков до того, как те успеют среагировать.
 
-### 1. Baby Animal Growth & Breeding Cooldown
-Baby cows, sheep, pigs, chickens, and wolves age up during sleep:
+True Sleep вводит **Стазис мобов (Mob Stasis)**:
+Когда включено правило `truesleep:freeze_mobs` (по умолчанию: `ВКЛ`), навигация AI, поиск путей и атака мобов приостанавливаются на время сна.
+
+### Исключение для мирных тружеников
+Жители и тихони (Allay) объединены тегом `#truesleep:worker_mobs`.
+По умолчанию правило `truesleep:freeze_workers` установлено в `ВЫКЛ` (`false`), позволяя жителям без помех расходиться по кроватям и рабочим местам на закате.
+
+---
+
+## 🌾 Биологическое старение ферм
+
+Даже когда перемещение мобов заблокировано, **их внутренние биологические часы продолжают работать** через `BiologicalStasisHelper`:
+
+### 1. Взросление детенышей и перезарядка размножения
+Телята, ягнята, поросята, цыплята и волчата взрослеют во время сна:
 ```java
 if (mob instanceof AgeableMob ageable) {
     int currentAge = ageable.getAge();
@@ -38,32 +38,32 @@ if (mob instanceof AgeableMob ageable) {
 
 ---
 
-### 2. Chicken Egg Laying Timers
-Chicken egg timers decrement by `strideTicks`, allowing egg collection farms to operate seamlessly overnight:
+### 2. Таймеры откладывания яиц курами
+Таймер откладывания яиц уменьшается на `strideTicks`, обеспечивая непрерывную работу ферм яиц ночью:
 $$\text{eggTime} = \max(1, \text{eggTime} - \text{strideTicks})$$
 
 ---
 
-### 3. Sheep Wool Regrowth (Natural Grazing Simulation)
-Sheared sheep normally need to perform an eating animation on grass to regrow wool. In stasis, True Sleep simulates grass consumption mathematically:
+### 3. Восстановление шерсти овец (симуляция поедания травы)
+Стриженым овцам требуется щипать траву для отрастания шерсти. В стазисе True Sleep имитирует это математически:
 
 $$\text{grazeChance} = \min\left(1.0, \frac{\text{strideTicks}}{1000.0}\right)$$
 
-If a sheared sheep is standing on a `minecraft:grass_block`, it has a probability $\text{grazeChance}$ per stride to convert the block to `minecraft:dirt` and restore its wool coat (`sheep.setSheared(false)`).
+Если стриженая овца стоит на блоке `minecraft:grass_block`, у нее есть вероятность $\text{grazeChance}$ за шаг превратить его в `minecraft:dirt` и восстановить шерсть (`sheep.setSheared(false)`).
 
 ---
 
-## 🧪 Potion Effect Progression
+## 🧪 Прогресс эффектов зелий
 
-Active potion effects on all living entities progress accurately during sleep:
-* Positive buffs (Strength, Regeneration) and negative debuffs (Poison, Wither) decrement duration by `strideTicks`.
-* True Sleep uses duck typing (`MobEffectInstanceExtensions`) to ensure cascaded hidden effects (such as potion effect upgrades) expire cleanly without infinite loops.
+Активные эффекты зелий на всех существах корректно истекают во время сна:
+* Длительность положительных (Сила, Регенерация) и отрицательных (Отравление, Иссушение) эффектов уменьшается на `strideTicks`.
+* True Sleep использует утиную типизацию (`MobEffectInstanceExtensions`), предотвращая зависания при обновлении каскадных скрытых эффектов.
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ Управляющие игровые правила (GameRules)
 
-* `truesleep:freeze_mobs` (Default: `true`): Pauses hostile and ambient mob movement.
-* `truesleep:freeze_workers` (Default: `false`): Pauses villagers and allays.
-* `truesleep:biological_aging` (Default: `true`): Enables baby growth, egg timers, and wool regrowth.
-* `truesleep:unfreeze_<namespace>_<path>`: Individual unfreeze toggle for any entity type.
+* `truesleep:freeze_mobs` (По умолчанию: `true`): Приостанавливает перемещение мобов.
+* `truesleep:freeze_workers` (По умолчанию: `false`): Приостанавливает жителей и тихонь.
+* `truesleep:biological_aging` (По умолчанию: `true`): Включает взросление детенышей, таймеры яиц и отрастание шерсти.
+* `truesleep:unfreeze_<namespace>_<path>`: Индивидуальное правило разморозки для любого типа сущности.

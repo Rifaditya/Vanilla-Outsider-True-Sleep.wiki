@@ -1,6 +1,6 @@
-# ⏱️ Vanilla Outsider: True Sleep Wiki
+# ⏱️ Vanilla Outsider: Истинный Сон (True Sleep) Вики
 
-🌐 **Languages**: [[🇺🇸 English|ru_ru-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
 <div align="center">
 
@@ -15,80 +15,80 @@
 
 ---
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **Отказ от ответственности за исходный код**: Документация в этой Вики отражает **текущее состояние исходного кода в репозитории**, которое может включать недавние невыпущенные коммиты или разрабатываемые функции до публичных релизов на CurseForge и Modrinth.
 
 ---
 
-## 🧭 Master Documentation Portal
+## 🧭 Главный портал документации
 
-Welcome to the official technical documentation for **Vanilla Outsider: True Sleep**, an advanced world simulation mod developed under the **Vanilla Outsider (VO)** design philosophy.
+Добро пожаловать в официальную техническую документацию **Vanilla Outsider: True Sleep (Истинный Сон)** — продвинутого мода симуляции мира, разработанного в рамках философии дизайна **Vanilla Outsider (VO)**.
 
-In vanilla Minecraft, sleeping skips the night instantly by advancing the world clock from dusk to dawn in 0 ticks ($100\text{ ticks}$ fade). While convenient, this instantly halts background world simulation: furnaces freeze mid-smelt, crops and baby animals pause growth, and potions fail to progress.
+В ванильном Minecraft сон мгновенно пропускает ночь, переводя мировые часы с заката на рассвет за 0 тиков (с затемнением экрана на $100\text{ тиков}$). Хотя это удобно, фоновая симуляция мира полностью замирает: печи застывают на середине плавки, посевы и детеныши животных останавливаются в росте, а зелья перестают вариться.
 
-**True Sleep replaces the vanilla instant time skip with an ultra-smooth, continuous server tick acceleration engine (Time Warp)**. Time accelerates smoothly up to 50x–250x speed while keeping the entire living world active, complete with machine acceleration, biological farm aging, and seamless celestial sky rendering.
+**True Sleep заменяет ванильный мгновенный пропуск времени ультраплавным, непрерывным серверным движком ускорения тиков (Time Warp)**. Время плавно ускоряется от 50x до 250x, сохраняя активность всего живого мира, включая ускорение машин, биологическое взросление на фермах и бесшовный кинематографичный рендеринг небесных тел.
 
 ---
 
-## 🌟 Core Subsystem Matrix
+## 🌟 Матрица ключевых подсистем
 
-| Subsystem | Technical Description | Reference Page |
+| Подсистема | Техническое описание | Страница |
 | :--- | :--- | :--- |
-| **⚡ Time Warp & Stride Acceleration** | Dynamically scales server tick rate and time stride ($20\text{ to }100{,}000\text{ Virtual TPS}$) with smooth 15-tick deceleration wind-downs. | [[Time Warp & Tick Acceleration|ru_ru-Time-Warp-and-Tick-Acceleration]] |
-| **🔥 Machine & Hopper Acceleration** | Multi-ticks furnaces, smokers, brewing stands, beehives, and coupled hoppers to match warp speed. | [[Machine & Hopper Acceleration|ru_ru-Machine-and-Hopper-Acceleration]] |
-| **🐑 Mob Stasis & Biological Aging** | Freezes dangerous mob pathfinding while simulating baby animal growth, egg timers, and sheep grass grazing. | [[Mob Stasis & Biological Aging|ru_ru-Mob-Stasis-and-Biological-Aging]] |
-| **🥖 Sleep Hunger & Drown Immunity** | Simulates natural sleep food exhaustion ($\text{safety floor at } 6\text{ hunger}$) and pulmonary oxygen stasis. | [[Sleep Hunger & Drown Immunity|ru_ru-Sleep-Hunger-and-Drown-Immunity]] |
-| **🌌 Celestial Sky & Cinematics** | Eliminates screen blackouts and applies angular interpolation lerp ($0.35\text{ factor}$) for sun/moon time-lapses. | [[Celestial Sky & Client Cinematics|ru_ru-Celestial-Sky-and-Client-Cinematics]] |
-| **🎛️ Dynamic GameRules** | Fully configurable namespaced GameRules in `truesleep:config` and per-mob unfreeze rules in `truesleep:mob_settings`. | [[GameRules Reference|ru_ru-GameRules]] |
-| **💻 Dedicated Brigadier Command** | Full `/truesleep` command suite (`status`, `get`, `set`, `reset`, `reload`) with Gamemaster permissions. | [[Command Suite|ru_ru-Commands]] |
-| **⚙️ Config GUI & ModMenu** | JSON configuration (`truesleep.json`), Cloth Config integration, and hot-reloading capabilities. | [[Configuration & GUI|ru_ru-Configuration]] |
-| **🏷️ Data-Driven Tag Extension** | Extensible datapack tags `#truesleep:accelerated_machines` and `#truesleep:worker_mobs`. | [[API & Data Tags|ru_ru-API-and-Tags]] |
+| **⚡ Искривление времени и Ускорение тиков** | Динамически масштабирует частоту тиков сервера и временной шаг (от $20$ до $100{,}000\text{ Virtual TPS}$) с плавным 15-тиковым замедлением. | [[Искривление времени и Ускорение тиков|ru_ru-Time-Warp-and-Tick-Acceleration]] |
+| **🔥 Ускорение машин и воронок** | Многократно ускоряет печи, коптильни, зельеварки, ульи и соединенные воронки в соответствии со скоростью деформации времени. | [[Ускорение машин и воронок|ru_ru-Machine-and-Hopper-Acceleration]] |
+| **🐑 Стазис мобов и Биологическое старение** | Останавливает поиск пути враждебных мобов, одновременно симулируя взросление детенышей, таймеры яиц и поедание травы овцами. | [[Стазис мобов и Биологическое старение|ru_ru-Mob-Stasis-and-Biological-Aging]] |
+| **🥖 Расход голода во сне и Иммунитет к утоплению** | Имитирует естественный расход калорий во сне (безопасный порог в $6\text{ единиц сытости}$) и защиту дыхания под водой. | [[Расход голода во сне и Иммунитет к утоплению|ru_ru-Sleep-Hunger-and-Drown-Immunity]] |
+| **🌌 Плавность небесных тел и Кинематографичное небо** | Убирает черный экран сна и использует угловую интерполяцию ($0.35\text{ фактор}$) для создания плавного таймлапса солнца и луны. | [[Плавность небесных тел и Кинематографичное небо|ru_ru-Celestial-Sky-and-Client-Cinematics]] |
+| **🎛️ Динамические игровые правила (GameRules)** | Полностью настраиваемые правила в категориях `truesleep:config` и персональные правила разморозки мобов в `truesleep:mob_settings`. | [[Справочник игровых правил GameRules|ru_ru-GameRules]] |
+| **💻 Специализированные команды Brigadier** | Полный набор команд `/truesleep` (`status`, `get`, `set`, `reset`, `reload`) с правами оператора. | [[Набор команд Brigadier (/truesleep)|ru_ru-Commands]] |
+| **⚙️ Конфигурация и Графический интерфейс (GUI)** | Конфигурационный JSON (`truesleep.json`), интеграция с Cloth Config и поддержка горячей перезагрузки. | [[Конфигурация и Графический интерфейс (GUI)|ru_ru-Configuration]] |
+| **🏷️ Расширение через теги данных** | Настраиваемые теги датапаков: `#truesleep:accelerated_machines` и `#truesleep:worker_mobs`. | [[API и Теги данных|ru_ru-API-and-Tags]] |
 
 ---
 
-## 🚀 Quick Start & Survival Guide
+## 🚀 Краткое руководство и Руководство по выживанию
 
-### 1. Installation
-1. Install **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`).
-2. Download `vanilla-outsider-true-sleep-1.3.22+26.2.jar` (or matching game version build).
-3. Ensure required dependency **Dasik Library** (`>=1.8.0`) is installed in `.minecraft/mods`.
-4. Launch Minecraft using **Java 25+** (or Java 21 for 1.21.x / Java 17 for 1.20.1).
+### 1. Установка
+1. Установите **[Fabric Loader](https://fabricmc.net/)** (`>=0.16.10`).
+2. Загрузите `vanilla-outsider-true-sleep-1.3.22+26.2.jar` (или сборку для вашей версии игры).
+3. Убедитесь, что обязательная библиотека **Dasik Library** (`>=1.8.0`) установлена в папку `.minecraft/mods`.
+4. Запустите Minecraft с **Java 25+** (или Java 21 для 1.21.x / Java 17 для 1.20.1).
 
-### 2. In-Game Usage
-1. Right-click any Bed when time reaches `12542 ticks` (Sunset/Night).
-2. Instead of a pitch-black screen, you remain in-world as the night flies by in a smooth cinematic time-lapse!
-3. Watch the moon and stars arc gracefully across the sky while your furnaces smelt ores at hyperspeed.
-4. Wake up at sunrise (`0 ticks`) feeling refreshed, ready for breakfast.
+### 2. Использование в игре
+1. Нажмите правой кнопкой мыши по любой кровати, когда время достигнет `12542 тиков` (закат/ночь).
+2. Вместо черного экрана вы остаетесь в мире и наблюдаете, как ночь проносится в плавном кинематографичном таймлапсе!
+3. Наблюдайте за плавным движением луны и звезд по небосводу, пока ваши печи выплавляют руду на гиперскорости.
+4. Просыпайтесь на рассвете (`0 тиков`) бодрыми и готовыми к новым приключениям.
 
 ---
 
-## 📚 Complete Wiki Navigation Index
+## 📚 Полный навигационный индекс Вики
 
 ```
 True Sleep Wiki Root
 ├── 🧭 Compatibility & Lifecycle
-│   ├── Multi-Era Version Matrix --------------> [[Version Compatibility|ru_ru-Version-Compatibility]]
-│   ├── Developer Setup & Gradle Builds --------> [[Developer Setup & Building|ru_ru-Developer-Setup-and-Building]]
-│   └── Troubleshooting & FAQ ------------------> [[Troubleshooting & FAQ|ru_ru-Troubleshooting-and-FAQ]]
+│   ├── [[Совместимость версий и Матрица жизненного цикла|ru_ru-Version-Compatibility]]
+│   ├── [[Руководство для разработчиков и Сборка|ru_ru-Developer-Setup-and-Building]]
+│   └── [[Устранение неполадок и Частые вопросы (FAQ)|ru_ru-Troubleshooting-and-FAQ]]
 ├── 🎮 Core Gameplay Mechanics
-│   ├── Time Warp & Stride Acceleration -------> [[Time Warp & Tick Acceleration|ru_ru-Time-Warp-and-Tick-Acceleration]]
-│   ├── Machine & Hopper Acceleration ----------> [[Machine & Hopper Acceleration|ru_ru-Machine-and-Hopper-Acceleration]]
-│   ├── Mob Stasis & Biological Aging ----------> [[Mob Stasis & Biological Aging|ru_ru-Mob-Stasis-and-Biological-Aging]]
-│   ├── Sleep Hunger & Drown Immunity ----------> [[Sleep Hunger & Drown Immunity|ru_ru-Sleep-Hunger-and-Drown-Immunity]]
-│   └── Celestial Sky & Client Cinematics ------> [[Celestial Sky & Client Cinematics|ru_ru-Celestial-Sky-and-Client-Cinematics]]
+│   ├── [[Искривление времени и Ускорение тиков|ru_ru-Time-Warp-and-Tick-Acceleration]]
+│   ├── [[Ускорение машин и воронок|ru_ru-Machine-and-Hopper-Acceleration]]
+│   ├── [[Стазис мобов и Биологическое старение|ru_ru-Mob-Stasis-and-Biological-Aging]]
+│   ├── [[Расход голода во сне и Иммунитет к утоплению|ru_ru-Sleep-Hunger-and-Drown-Immunity]]
+│   └── [[Плавность небесных тел и Кинематографичное небо|ru_ru-Celestial-Sky-and-Client-Cinematics]]
 ├── 🎛️ Administration & Configuration
-│   ├── Namespaced GameRules Registry ----------> [[GameRules Reference|ru_ru-GameRules]]
-│   ├── Brigadier Command Suite (/truesleep) ---> [[Command Suite|ru_ru-Commands]]
-│   ├── JSON Config & Cloth Config GUI ---------> [[Configuration & GUI|ru_ru-Configuration]]
-│   └── Data-Driven Tags & Addon APIs ----------> [[API & Data Tags|ru_ru-API-and-Tags]]
+│   ├── [[Справочник игровых правил GameRules|ru_ru-GameRules]]
+│   ├── [[Набор команд Brigadier (/truesleep)|ru_ru-Commands]]
+│   ├── [[Конфигурация и Графический интерфейс (GUI)|ru_ru-Configuration]]
+│   └── [[API и Теги данных|ru_ru-API-and-Tags]]
 └── 💻 Technical Architecture
-    ├── Mixin Dissection & Class Map -----------> [[Architecture & Mixins|ru_ru-Architecture-and-Mixins]]
-    └── Bed Chat Hider Synergy -----------------> [[Celestial Sky & Client Cinematics|ru_ru-Celestial-Sky-and-Client-Cinematics]]
+    ├── [[Архитектура и Анализ Mixin|ru_ru-Architecture-and-Mixins]]
+    └── [[Плавность небесных тел и Кинематографичное небо|ru_ru-Celestial-Sky-and-Client-Cinematics]]
 ```
 
 ---
 
-## 📜 Credits & License
+## 📜 Авторы и Лицензия
 
-* **Architect & Developer**: **Dasik (Rifaditya)**
-* **Collection**: **Vanilla Outsider (VO)**
-* **License**: **GNU General Public License v3.0 (GPLv3)**
+* **Архитектор и ведущий разработчик**: **Dasik (Rifaditya)**
+* **Коллекция**: **Vanilla Outsider (VO)**
+* **Лицензия**: **GNU General Public License v3.0 (GPLv3)**

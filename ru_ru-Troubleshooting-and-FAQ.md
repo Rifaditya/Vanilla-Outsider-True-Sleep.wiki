@@ -1,34 +1,34 @@
-# ❓ Troubleshooting & Frequently Asked Questions (FAQ)
+# ❓ Устранение неполадок и Частые вопросы (FAQ)
 
-🌐 **Languages**: [[🇺🇸 English|ru_ru-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔍 Common Issues & Solutions
-
-### Q1: The night takes too long to pass. How do I make it faster?
-* **Answer**: Increase the **Virtual TPS** (`Time Speed`).
-  Use command: `/truesleep set virtual_tps 5000` (or adjust in Cloth Config).
-  * Do **NOT** raise `engine_tps` to speed up the night; keep `engine_tps` between 40–60 so the CPU does not work harder than necessary.
+> > 📌 **Отказ от ответственности за исходный код**: Документация в этой Вики отражает **текущее состояние исходного кода в репозитории**, которое может включать недавние невыпущенные коммиты или разрабатываемые функции до публичных релизов на CurseForge и Modrinth.
 
 ---
 
-### Q2: Why are my villagers not moving during sunset?
-* **Answer**: Villagers and allays are unfrozen by default (`freeze_workers: false`). If they are paused, verify that `truesleep:freeze_workers` is set to `false`.
+## 🔍 Частые проблемы и решения
+
+### Q1: Ночь проходит слишком медленно. Как сделать ее быстрее?
+* **Ответ**: Увеличьте **Virtual TPS** (`Скорость времени`).
+  Используйте команду: `/truesleep set virtual_tps 5000` (или ползунок в Cloth Config).
+  * **НЕ** увеличивайте `engine_tps` для ускорения ночи; держите `engine_tps` в диапазоне 40–60, чтобы процессор работал без лишней нагрузки.
 
 ---
 
-### Q3: My modded machines are not speeding up during sleep.
-* **Answer**: True Sleep automatically detects standard machine patterns (`furnace`, `smelter`, `generator`, `crusher`, `alloy`). For custom block entities with non-standard names, add their ID to the datapack tag `#truesleep:accelerated_machines`. See [[API & Data Tags|ru_ru-API-and-Tags]].
+### Q2: Почему жители застывают на закате?
+* **Ответ**: Жители и тихони разморожены по умолчанию (`freeze_workers: false`). Если они застыли, проверьте, чтобы правило `truesleep:freeze_workers` имело значение `false`.
 
 ---
 
-### Q4: Can players sleep through thunderstorms?
-* **Answer**: Yes! Vanilla bed logic allows sleeping during storms regardless of time of day. True Sleep accelerates thunderstorm time and clears the weather upon awakening.
+### Q3: Машины из технического мода не ускоряются во сне.
+* **Ответ**: True Sleep автоматически распознает стандартные названия (`furnace`, `smelter`, `generator`, `crusher`, `alloy`). Для механизмов с нестандартными именами добавьте их ID в тег датапака `#truesleep:accelerated_machines`. См. [[API и Теги данных|ru_ru-API-and-Tags]]。
 
 ---
 
-### Q5: Does True Sleep work on multiplayer dedicated servers?
-* **Answer**: Absolutely. In multiplayer, True Sleep activates when enough players are sleeping (governed by vanilla's `playersSleepingPercentage` GameRule). All players on the server experience the smooth fast-forward time warp together!
+### Q4: Можно ли спать во время грозы днем?
+* **Ответ**: Да! Механика кровати позволяет спать в грозу в любое время суток. True Sleep ускорит время шторма и очистит погоду при пробуждении.
+
+---
+
+### Q5: Работает ли True Sleep на выделенных серверах?
+* **Ответ**: Конечно. В сетевой игре True Sleep активируется, когда спит достаточное число игроков (по правилу `playersSleepingPercentage`). Все игроки на сервере наблюдают плавный кинематографичный таймлапс вместе!

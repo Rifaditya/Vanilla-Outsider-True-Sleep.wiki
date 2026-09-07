@@ -1,49 +1,49 @@
-# 🎛️ Namespaced GameRules Reference
+# 🎛️ Referência Completa de Reglas de Jogo (GameRules)
 
-🌐 **Languages**: [[🇺🇸 English|pt_br-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **Aviso Legal do Código-Fonte do Repositório**: A documentação nesta Wiki reflete o **estado atual do código-fonte no repositório**, que pode incluir commits recentes não lançados ou recursos em desenvolvimento antes dos lançamentos públicos no CurseForge e Modrinth.
 
 ---
 
-## 📋 Master GameRules Reference Table
+## 📋 Tabela Mestra de Regras GameRules
 
-All True Sleep rules are registered under the namespaced category `truesleep:config` and `truesleep:mob_settings` via `DynamicGameRuleManager`.
+Todas as regras do True Sleep são registradas sob as categorias `truesleep:config` e `truesleep:mob_settings` via `DynamicGameRuleManager`.
 
-| GameRule Identifier | Type | Default Value | Value Range | In-Game Display Name & Function |
+| Identificador da Regra | Tipo | Padrão | Faixa | Nome no Jogo e Função Principal |
 | :--- | :--- | :--- | :--- | :--- |
-| `truesleep:engine_tps` | Integer | `50` | `20` .. `200` | **Performance Limit**: Physical server tickrate cap during warp. Keep low (40–60) for best performance. |
-| `truesleep:virtual_tps` | Integer | `1000` | `20` .. `100000` | **Time Speed**: Target apparent time speed ($1000 = 50\times$, $5000 = 250\times$). |
-| `truesleep:sleep_threshold` | Integer | `12542` | `0` .. `23999` | **Sleep Threshold**: Time of day in ticks when sleep is allowed ($0 = \text{midnight}, 12542 = \text{sunset}$). |
-| `truesleep:wake_time` | Integer | `0` | `0` .. `23999` | **Wake Time**: Time of day in ticks when players awaken ($0 = \text{sunrise}, 6000 = \text{noon}$). |
-| `truesleep:drown_immunity` | Boolean | `true` | `true` / `false` | **Drown Immunity**: Prevents underwater drowning during sleep. |
-| `truesleep:freeze_mobs` | Boolean | `true` | `true` / `false` | **Freeze Mobs**: Pauses hostile and ambient mob movement/AI. |
-| `truesleep:freeze_workers` | Boolean | `false` | `true` / `false` | **Freeze Villagers**: Pauses villagers and allays during sleep. |
-| `truesleep:accelerate_machines` | Boolean | `true` | `true` / `false` | **Accelerate Machines**: Multi-ticks furnaces, smokers, brewing stands, beehives. |
-| `truesleep:accelerate_hoppers` | Boolean | `true` | `true` / `false` | **Accelerate Hoppers**: Multi-ticks hoppers coupled to production machines. |
-| `truesleep:biological_aging` | Boolean | `true` | `true` / `false` | **Biological Farm Aging**: Simulates baby animal growth, egg timers, sheep grazing. |
-| `truesleep:sleep_hunger` | Boolean | `true` | `true` / `false` | **Sleep Hunger Drain**: Drains player hunger overnight down to 6 food points. |
+| `truesleep:engine_tps` | Integer | `50` | `20` .. `200` | **Limite de Desempenho**: Teto de ticks físicos do servidor durante a dobra. Manter baixo (40–60) para melhor estabilidade. |
+| `truesleep:virtual_tps` | Integer | `1000` | `20` .. `100000` | **Velocidade do Tempo**: Velocidade aparente alvo ($1000 = 50\times$, $5000 = 250\times$). |
+| `truesleep:sleep_threshold` | Integer | `12542` | `0` .. `23999` | **Limite para Dormir**: Horário em ticks em que o sono é permitido ($0 = \text{meia-noite}, 12542 = \text{pôr do sol}$). |
+| `truesleep:wake_time` | Integer | `0` | `0` .. `23999` | **Horário de Despertar**: Horário em ticks ao acordar ($0 = \text{amanhecer}, 6000 = \text{meio-dia}$). |
+| `truesleep:drown_immunity` | Boolean | `true` | `true` / `false` | **Imunidade a Afogamento**: Impede sufocamento ao dormir sob a água. |
+| `truesleep:freeze_mobs` | Boolean | `true` | `true` / `false` | **Congelar Mobs**: Pausa movimentação e IA de criaturas hostis. |
+| `truesleep:freeze_workers` | Boolean | `false` | `true` / `false` | **Congelar Aldeões**: Pausa aldeões e allays durante o sono. |
+| `truesleep:accelerate_machines` | Boolean | `true` | `true` / `false` | **Acelerar Máquinas**: Multi-ticks em fornalhas, defumadores, alambiques e colmeias. |
+| `truesleep:accelerate_hoppers` | Boolean | `true` | `true` / `false` | **Acelerar Funis**: Multi-ticks em funis acoplados a máquinas de produção. |
+| `truesleep:biological_aging` | Boolean | `true` | `true` / `false` | **Envelhecimento Biológico**: Simula crescimento de filhotes, ovos e pastoreio. |
+| `truesleep:sleep_hunger` | Boolean | `true` | `true` / `false` | **Dreno de Fome**: Drena a fome no sono mantendo o piso seguro de 6 pontos. |
 
 ---
 
-## 🦎 Dynamic Per-Entity Unfreeze Rules
+## 🦎 Regras Dinâmicas de Descongelamento por Entidade
 
-True Sleep automatically registers a dedicated unfreeze override rule for **every entity type in the game registry** under category `truesleep:mob_settings`:
+O True Sleep registra automaticamente uma regra individual de descongelamento para **cada tipo de entidade no registro do jogo** sob `truesleep:mob_settings`:
 
 ```
 /gamerule truesleep:unfreeze_<namespace>_<path> <true|false>
 ```
 
-### Examples:
-* Allow Iron Golems to patrol during sleep:
+### Exemplos:
+* Permitir que Golens de Ferro patrulhem durante o sono:
   ```
   /gamerule truesleep:unfreeze_minecraft_iron_golem true
   ```
-* Allow Cats to roam during sleep:
+* Permitir que gatos caminhem enquanto você dorme:
   ```
   /gamerule truesleep:unfreeze_minecraft_cat true
   ```
-* Unfreeze custom modded companion entities:
+* Descongelar companheiros e animais de mods externos:
   ```
   /gamerule truesleep:unfreeze_betterdogs_dog true
   ```

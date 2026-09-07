@@ -1,44 +1,44 @@
-# ⚡ Time Warp & Tick Acceleration Engine
+# ⚡ Moteur Temporel et Accélération des Ticks
 
-🌐 **Languages**: [[🇺🇸 English|fr_fr-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🔬 How Time Warp Works
-
-The core breakthrough of True Sleep is separating **Physical Server Engine Speed (`engine_tps`)** from **Apparent Virtual Time Speed (`virtual_tps`)**.
-
-Instead of forcing your CPU to execute 1,000 real game ticks per second (which would cause severe server tick lag and disconnects), True Sleep runs the server engine at a stable, configurable rate (default: $50\text{ TPS}$) and advances game time using a mathematical **Stride Multiplier**.
+> > 📌 **Avertissement concernant le code source du dépôt** : La documentation de ce Wiki reflète **l'état actuel du code source dans le dépôt**, qui peut inclure des commits récents non publiés ou des fonctionnalités en cours de développement avant les versions publiques sur CurseForge et Modrinth.
 
 ---
 
-## 📐 Mathematical Equations & Stride Ratio
+## 🔬 Fonctionnement du Moteur Temporel (Time Warp)
 
-### 1. Stride Ratio Formula
-The server calculates how many time ticks to advance per physical engine tick:
+La percée majeure de True Sleep réside dans la dissociation de la **vitesse physique du moteur serveur (`engine_tps`)** et de la **vitesse virtuelle apparente du temps (`virtual_tps`)**.
+
+Plutôt que d'exiger du processeur le traitement de 1 000 ticks réels par seconde (ce qui provoquerait de lourds ralentissements et des déconnexions), True Sleep maintient le serveur à une cadence maîtrisée (par défaut : $50\text{ TPS}$) et accélère le temps à l'aide d'un **Multiplicateur de Pas (Stride)** mathématique.
+
+---
+
+## 📐 Formules Mathématiques et Ratio de Pas
+
+### 1. Formule du Ratio de Pas (Stride)
+Le serveur calcule le nombre de ticks de jeu à faire défiler par tick physique :
 $$\text{Physical Target} = \min(\text{engine\_tps}, \text{targetRate})$$
 $$\text{Stride} = \max\left(1, \text{round}\left(\frac{\text{targetRate}}{\text{Physical Target}}\right)\right)$$
 
-* **Example with Defaults**:
+* **Exemple avec les réglages par défaut** :
   * $\text{engine\_tps} = 50\text{ TPS}$
   * $\text{virtual\_tps} = 1000\text{ TPS}$
-  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ stride}$
-  * **Result**: The server runs at 50 ticks/second, advancing 20 world ticks per physical tick, achieving $1000\text{ TPS}$ apparent speed with only 2.5x normal CPU load!
+  * $\text{Stride} = \frac{1000}{50} = 20\times\text{ multiplicateur}$
+  * **Résultat** : Le serveur s'exécute à 50 ticks/s et avance de 20 ticks mondiaux par pulsation, délivrant une vitesse apparente de $1000\text{ TPS}$ pour seulement 2.5 fois la charge CPU normale !
 
 ---
 
-### 2. Smooth Destination Tapering
-When approaching the target wake time ($	ext{dist} < 200\text{ ticks}$), the warp engine decelerates smoothly to prevent abrupt jarring transitions:
+### 2. Décélération Progressive à l'Approche de l'Aube
+En approchant de l'heure de réveil cible ($\text{dist} < 200\text{ ticks}$), le moteur décélère tout en douceur pour éviter les transitions brutales :
 
 $$\text{progress} = \max\left(0.0, \min\left(1.0, \frac{\text{dist} - 20}{180}\right)\right)$$
 $$\text{targetRate} = 20.0 + (\text{virtual\_tps} - 20.0) \times \text{progress}$$
 
 ---
 
-### 3. 15-Tick Deceleration Wind-Down
-If a player wakes up early (e.g. bed broken, player leaves bed, or damage taken), True Sleep initiates a smooth **15-tick linear wind-down** rather than snapping instantly to 20 TPS:
+### 3. Décélération Linéaire sur 15 Ticks en Cas d'Interruption
+Si un joueur se réveille prématurément (lit cassé, sortie volontaire, dégât subi), True Sleep applique une phase de **décélération linéaire de 15 ticks** au lieu de stopper net à 20 TPS :
 
 $$\text{progress} = \frac{\text{decelerateTicks}}{15.0}$$
 $$\text{currentRate} = 20.0 + (\text{lastWarpRate} - 20.0) \times \text{progress}$$
@@ -46,16 +46,16 @@ $$\text{stride} = \max(1, \text{round}(1 + (\text{lastWarpStride} - 1) \times \t
 
 ---
 
-### 4. Random Tick Speed Scaling
-Crop growth, leaf decay, and copper oxidation depend on the vanilla `randomTickSpeed` GameRule. True Sleep dynamically scales this rule during sleep so farms progress in exact 1-to-1 sync:
+### 4. Mise à l'Échelle de la Vitesse des Ticks Aléatoires (randomTickSpeed)
+La croissance des plantations, la disparition des feuilles et l'oxydation du cuivre dépendent de la règle vanille `randomTickSpeed`. True Sleep l'augmente proportionnellement pendant le sommeil pour une synchronisation 1:1 parfaite :
 
 $$\text{newRandomSpeed} = \min(500, \text{originalRandomTickSpeed} \times \text{stride})$$
 
 ---
 
-### 5. Monotonic Clock Snapping
-Upon reaching destination wake time, True Sleep snaps the world clock monotonically forward:
+### 5. Recalage Monotone de l'Horloge Mondiale
+Au réveil, True Sleep recale l'horloge mondiale de manière strictement monotone vers l'avant :
 $$\text{snappedTime} = \text{currentDay} + \text{wakeTime}$$
 $$\text{if } \text{snappedTime} < \text{currentFull} \implies \text{snappedTime} += 24000L$$
 
-This ensures the world clock never rolls backward, preserving daylight sensor states and time-dependent datapacks.
+Cela garantit que l'horloge ne recule jamais dans le temps, préservant ainsi les capteurs solaires et les datapacks.

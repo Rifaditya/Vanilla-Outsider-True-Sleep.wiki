@@ -1,49 +1,49 @@
-# 🌌 Celestial Sky & Client Cinematics
+# 🌌 Suavização Celeste e Céu Cinemático
 
-🌐 **Languages**: [[🇺🇸 English|pt_br-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🎬 Cinematic Visual Overhaul
-
-In vanilla Minecraft, sleeping triggers a full-screen black overlay (`extractSleepOverlay()`), blinding the player until morning arrives.
-
-**True Sleep completely removes the black overlay**, allowing you to witness the fast-forward celestial motion of the sun, moon, clouds, and stars in real time!
+> > 📌 **Aviso Legal do Código-Fonte do Repositório**: A documentação nesta Wiki reflete o **estado atual do código-fonte no repositório**, que pode incluir commits recentes não lançados ou recursos em desenvolvimento antes dos lançamentos públicos no CurseForge e Modrinth.
 
 ---
 
-## 📐 Celestial Angular Smoothing (Lerp)
+## 🎬 Renovação Visual Cinemática
 
-When the server accelerates from 20 TPS to 50 TPS with 20x stride, the vanilla client's received world clock packets jump in discrete steps. Without smoothing, the sun and moon would appear to stutter across the sky.
+No Minecraft vanilla, dormir escurece totalmente a tela (`extractSleepOverlay()`), cegando o jogador até a manhã seguinte.
 
-True Sleep injects a client-side angular interpolation filter into `SkyRenderer.extractRenderState()`:
+**O True Sleep remove completamente a tela preta**, permitindo acompanhar a passagem acelerada do sol, lua, nuvens e constelações em tempo real!
 
-### Mathematical Lerp Equation
+---
+
+## 📐 Suavização Angular Celeste (Lerp)
+
+Quando o servidor salta a 50 TPS com passo de 20x, os pacotes de horário chegam em degraus perceptíveis. Sem suavização, os astros se moveriam aos trancos.
+
+O True Sleep injeta um filtro de interpolação angular no cliente em `SkyRenderer.extractRenderState()`:
+
+### Fórmula Matemática de Interpolação (Lerp)
 $$\Delta\theta = \text{normalize}(\text{targetAngle} - \text{lastVisualAngle})$$
 $$\text{sunAngle} = \text{lastVisualAngle} + \Delta\theta \times 0.35$$
 $$\text{moonAngle} = \text{sunAngle} + \pi$$
 $$\text{starAngle} = \text{sunAngle}$$
 
-* A smoothing factor of **$0.35$** provides an optimal balance between high responsiveness and buttery-smooth celestial motion at 60–240 FPS.
+* O fator de **0.35** equilibra com perfeição alta precisão de resposta e fluidez extrema em taxas de 60 a 240 FPS.
 
 ---
 
-## 🤫 Warden Vibration Suppression
+## 🤫 Supressão de Vibrações do Warden
 
-The Warden and Sculk Sensors detect player movements, item usages, and block events via `GameEvent` vibrations.
+O Warden e os sensores de sculk detectam movimentos dos jogadores através de vibrações acústicas `GameEvent`.
 
-During high-speed time warps, thousands of accelerated ticks could generate massive vibration traffic, causing Warden anger spikes and server lag.
+Durante a dobra temporal, milhares de ticks comprimidos gerariam uma torrente de vibrações, enfurecendo o Warden e gerando lag.
 
-True Sleep mixins into `VibrationSystem$Listener.handleGameEvent()`:
-* Automatically suppresses all game event vibrations during active time warp.
-* Prevents accidental Warden awakenings while players sleep safely in deep dark outposts.
+O True Sleep adiciona um Mixin em `VibrationSystem$Listener.handleGameEvent()`:
+* Silencia e anula todas as vibrações de eventos do jogo enquanto o tempo estiver acelerado.
+* Evita despertar o Warden por acidente enquanto você dorme nas profundezas escuras.
 
 ---
 
-## 🤝 Synergy with Bed Chat Hider
+## 🤝 Sinergia com o Mod Bed Chat Hider
 
-For the ultimate clean time-lapse experience, pair True Sleep with companion mod **[[Bed Chat Hider|https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider]]**:
-* Adds a **"Hide Chat"** toggle next to "Leave Bed".
-* Clears all chat messages and typing boxes for an unobstructed panoramic sleeping view!
+Para desfrutar de um timelapse limpo e panorâmico, combine o True Sleep com o mod **[Bed Chat Hider](https://github.com/Rifaditya/Vanilla-Outsider-Bed-Chat-Hider)**:
+* * Insere o botão **«Ocultar Chat»** ao lado de «Sair da Cama».
+* * Esconde as mensagens e a barra de digitação para uma visão desimpedida do céu!

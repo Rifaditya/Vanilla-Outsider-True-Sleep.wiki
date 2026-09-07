@@ -1,30 +1,30 @@
-# 🐑 Mob Stasis & Biological Aging
+# 🐑 Stasis Mob & Penuaan Biologis Peternakan
 
-🌐 **Languages**: [[🇺🇸 English|id_id-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
-
----
-
-## 🛡️ Mob Stasis (Freezing)
-
-During hyperspeed time warps, fast-moving hostile mobs (Zombies, Skeletons, Creepers) could overwhelm bases or attack sleeping players before they could react.
-
-True Sleep introduces **Mob Stasis**:
-When `truesleep:freeze_mobs` is enabled (default: `ON`), the AI navigation, pathfinding, and attack goals of mobs are paused during sleep.
-
-### Worker Mob Exemption
-Villagers and Allays are classified under `#truesleep:worker_mobs`.
-By default, `truesleep:freeze_workers` is set to `OFF` (`false`), allowing villagers to wander to bed or work stations smoothly during sunset.
+> > 📌 **Pemberitahuan Sumber Repositori**: Dokumentasi dalam Wiki ini mencerminkan **kondisi kode sumber terkini dalam repositori**, yang mungkin mencakup komit terbaru yang belum dirilis atau fitur dalam pengembangan sebelum rilis publik di CurseForge dan Modrinth.
 
 ---
 
-## 🌾 Biological Farm Aging
+## 🛡️ Mekanisme Stasis Mob (Pembekuan AI)
 
-Even while a mob's movement AI is frozen in stasis, **its internal biological clock continues ticking** via `BiologicalStasisHelper`:
+Selama percepatan waktu hipercepat, mob bermusuhan yang bergerak cepat (Zombie, Skeleton, Creeper) dapat membanjiri markas atau menyerang pemain yang tertidur sebelum sempat bereaksi.
 
-### 1. Baby Animal Growth & Breeding Cooldown
-Baby cows, sheep, pigs, chickens, and wolves age up during sleep:
+True Sleep menghadirkan **Stasis Mob (Mob Stasis)**:
+Saat `truesleep:freeze_mobs` diaktifkan (default: `ON`), navigasi AI, pencarian jalan, dan target serangan mob dijeda selama tidur.
+
+### Pengecualian untuk Mob Pekerja
+Penduduk desa (Villager) dan Allay dikelompokkan dalam tag `#truesleep:worker_mobs`.
+Secara default, `truesleep:freeze_workers` disetel ke `OFF` (`false`), memungkinkan penduduk desa berjalan santai menuju tempat tidur atau stasiun kerja saat senja.
+
+---
+
+## 🌾 Penuaan Biologis Peternakan
+
+Meskipun pergerakan mob dijeda, **jam biologis internal mereka terus berdetak** via `BiologicalStasisHelper`:
+
+### 1. Pertumbuhan Bayi Hewan & Cooldown Pembiakan
+Bayi sapi, domba, babi, ayam, dan serigala bertumbuh dewasa selama tidur:
 ```java
 if (mob instanceof AgeableMob ageable) {
     int currentAge = ageable.getAge();
@@ -38,32 +38,32 @@ if (mob instanceof AgeableMob ageable) {
 
 ---
 
-### 2. Chicken Egg Laying Timers
-Chicken egg timers decrement by `strideTicks`, allowing egg collection farms to operate seamlessly overnight:
+### 2. Timer Pengeluaran Telur Ayam
+Timer telur ayam berkurang sebesar `strideTicks`, memungkinkan peternakan pengumpul telur beroperasi lancar semalaman:
 $$\text{eggTime} = \max(1, \text{eggTime} - \text{strideTicks})$$
 
 ---
 
-### 3. Sheep Wool Regrowth (Natural Grazing Simulation)
-Sheared sheep normally need to perform an eating animation on grass to regrow wool. In stasis, True Sleep simulates grass consumption mathematically:
+### 3. Pertumbuhan Ulang Wol Domba (Simulasi Merumput)
+Domba yang dicukur membutuhkan animasi memakan rumput untuk menumbuhkan kembali wolnya. Dalam stasis, True Sleep mensimulasikannya secara matematis:
 
 $$\text{grazeChance} = \min\left(1.0, \frac{\text{strideTicks}}{1000.0}\right)$$
 
-If a sheared sheep is standing on a `minecraft:grass_block`, it has a probability $\text{grazeChance}$ per stride to convert the block to `minecraft:dirt` and restore its wool coat (`sheep.setSheared(false)`).
+Jika domba yang telah dicukur berdiri di atas `minecraft:grass_block`, terdapat peluang $\text{grazeChance}$ per langkah untuk mengubah blok menjadi `minecraft:dirt` dan mengembalikan mantel wolnya (`sheep.setSheared(false)`).
 
 ---
 
-## 🧪 Potion Effect Progression
+## 🧪 Progresi Efek Ramuan
 
-Active potion effects on all living entities progress accurately during sleep:
-* Positive buffs (Strength, Regeneration) and negative debuffs (Poison, Wither) decrement duration by `strideTicks`.
-* True Sleep uses duck typing (`MobEffectInstanceExtensions`) to ensure cascaded hidden effects (such as potion effect upgrades) expire cleanly without infinite loops.
+Efek ramuan aktif pada semua makhluk hidup berkurang durasinya dengan tepat selama tidur:
+* Efek positif (Kekuatan, Regenerasi) dan efek negatif (Racun, Wither) durasinya berkurang sebesar `strideTicks`.
+* True Sleep menggunakan duck typing (`MobEffectInstanceExtensions`) agar efek tersembunyi berjenjang kedaluwarsa tanpa bug rekursi.
 
 ---
 
-## 🎛️ Controlling GameRules
+## 🎛️ Aturan GameRules Pengendali
 
-* `truesleep:freeze_mobs` (Default: `true`): Pauses hostile and ambient mob movement.
-* `truesleep:freeze_workers` (Default: `false`): Pauses villagers and allays.
-* `truesleep:biological_aging` (Default: `true`): Enables baby growth, egg timers, and wool regrowth.
-* `truesleep:unfreeze_<namespace>_<path>`: Individual unfreeze toggle for any entity type.
+* `truesleep:freeze_mobs` (Default: `true`): Menjeda pergerakan mob bermusuhan dan sekitar.
+* `truesleep:freeze_workers` (Default: `false`): Menjeda pergerakan penduduk desa dan allay.
+* `truesleep:biological_aging` (Default: `true`): Mengaktifkan pertumbuhan bayi, timer telur, dan wol.
+* `truesleep:unfreeze_<namespace>_<path>`: Tombol unfreeze tersendiri untuk setiap tipe entitas.

@@ -1,14 +1,14 @@
-# 🏛️ Architecture & Mixin Dissection
+# 🏛️ Architecture et Analyse des Mixins
 
-🌐 **Languages**: [[🇺🇸 English|fr_fr-Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> > 📌 **Avertissement concernant le code source du dépôt** : La documentation de ce Wiki reflète **l'état actuel du code source dans le dépôt**, qui peut inclure des commits récents non publiés ou des fonctionnalités en cours de développement avant les versions publiques sur CurseForge et Modrinth.
 
 ---
 
-## 🔬 High-Level Architecture Overview
+## 🔬 Architecture Globale et Cycle de Vie
 
-True Sleep operates by intercepting the vanilla sleep lifecycle at the server level, replacing the immediate time leap with a synchronized tick acceleration loop governed by `TimeWarpManager`.
+True Sleep intercepte le sommeil au niveau serveur, remplaçant le saut instantané par une boucle d'accélération régie par `TimeWarpManager`.
 
 ```
                   [ Player Enters Bed ]
@@ -50,31 +50,31 @@ True Sleep operates by intercepting the vanilla sleep lifecycle at the server le
 
 ---
 
-## 🧩 Complete Mixin Inventory & Injection Descriptors
+## 🧩 Inventaire Complet des Mixins et Points d'Injection
 
-| Mixin Class | Target Class | Injection Point | Method Hook | Purpose |
+| Classe Mixin | Classe Cible Minecraft | Point d'Injection | Méthode | Rôle et Fonctionnalité |
 | :--- | :--- | :--- | :--- | :--- |
-| `BedRuleMixin` | `net.minecraft.world.attribute.BedRule$Rule` | `@At("HEAD")` (Cancellable) | `test(Level)` | Overrides `WHEN_DARK` bed check against `truesleep:sleep_threshold`. |
-| `ServerLevelMixin` | `net.minecraft.server.level.ServerLevel` | `@At("INVOKE")` (Redirect) | `areEnoughSleeping` / `areEnoughDeepSleeping` | Returns `false` to suppress vanilla instant skip. |
-| `ServerLevelMixin` | `net.minecraft.server.level.ServerLevel` | `@At("TAIL")` | `tick(BooleanSupplier)` | Checks sleep conditions and drives `TimeWarpManager.tick()`. |
-| `LevelMixin` | `net.minecraft.world.level.Level` | `@At("INVOKE")` (Redirect) | `TickingBlockEntity.tick()` | Multi-ticks accelerated machines and coupled hoppers by `stride`. |
-| `MobMixin` | `net.minecraft.world.entity.Mob` | `@At("HEAD")` (Cancellable) | `tick()` | Cancels mob movement/AI if frozen; executes biological aging. |
-| `EntityMixin` | `net.minecraft.world.entity.Entity` | `@At("HEAD")` | `baseTick()` | Refills air supply to prevent drowning when `drown_immunity` is active. |
-| `LivingEntityMixin` | `net.minecraft.world.entity.LivingEntity` | `@At("HEAD")` | `baseTick()` | Ages active potion effects by `stride - 1` ticks. |
-| `MobEffectInstanceMixin` | `net.minecraft.world.effect.MobEffectInstance` | Interface Injection | `truesleep$ageEffect(int)` | Recursively ages hidden potion effects without recursion bugs. |
-| `VibrationSystemListenerMixin` | `net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener` | `@At("HEAD")` (Cancellable) | `handleGameEvent(...)` | Suppresses Warden acoustic vibrations during time warp. |
-| `client.HudMixin` | `net.minecraft.client.gui.Hud` | `@At("HEAD")` (Cancellable) | `extractSleepOverlay(...)` | Cancels the vanilla black fade screen overlay during sleep. |
-| `client.SkyRendererMixin` | `net.minecraft.client.renderer.SkyRenderer` | `@At("TAIL")` | `extractRenderState(...)` | Lerps `sunAngle` with factor $0.35$ for smooth cinematic rendering. |
+| `BedRuleMixin` | `net.minecraft.world.attribute.BedRule$Rule` | `@At("HEAD")` (Cancellable) | `test(Level)` | Remplace `WHEN_DARK` par la règle `truesleep:sleep_threshold`. |
+| `ServerLevelMixin` | `net.minecraft.server.level.ServerLevel` | `@At("INVOKE")` (Redirect) | `areEnoughSleeping` / `areEnoughDeepSleeping` | Renvoie `false` pour bloquer le saut immédiat de la nuit. |
+| `ServerLevelMixin` | `net.minecraft.server.level.ServerLevel` | `@At("TAIL")` | `tick(BooleanSupplier)` | Contrôle les dormeurs et pilote `TimeWarpManager.tick()`. |
+| `LevelMixin` | `net.minecraft.world.level.Level` | `@At("INVOKE")` (Redirect) | `TickingBlockEntity.tick()` | Multi-ticke les machines et entonnoirs selon le `stride`. |
+| `MobMixin` | `net.minecraft.world.entity.Mob` | `@At("HEAD")` (Cancellable) | `tick()` | Suspend l'IA des créatures et simule le vieillissement des fermes. |
+| `EntityMixin` | `net.minecraft.world.entity.Entity` | `@At("HEAD")` | `baseTick()` | Recharge l'air pour annuler la noyade si `drown_immunity` est actif. |
+| `LivingEntityMixin` | `net.minecraft.world.entity.LivingEntity` | `@At("HEAD")` | `baseTick()` | Écoule la durée des potions actives de `stride - 1` ticks. |
+| `MobEffectInstanceMixin` | `net.minecraft.world.effect.MobEffectInstance` | Interface Injection | `truesleep$ageEffect(int)` | Fait expirer les effets cachés sans boucle infinie. |
+| `VibrationSystemListenerMixin` | `net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener` | `@At("HEAD")` (Cancellable) | `handleGameEvent(...)` | Supprime les vibrations perçues par le Warden pendant le sommeil. |
+| `client.HudMixin` | `net.minecraft.client.gui.Hud` | `@At("HEAD")` (Cancellable) | `extractSleepOverlay(...)` | Supprime le voile noir opaque vanille durant le coucher. |
+| `client.SkyRendererMixin` | `net.minecraft.client.renderer.SkyRenderer` | `@At("TAIL")` | `extractRenderState(...)` | Lisse la course des astres avec un facteur de 0.35. |
 
 ---
 
-## ⚡ Zero-Allocation Hot-Path Caching
+## ⚡ Mise en Cache sans Allocation sur les Chemins Critiques
 
-During high-speed time warps ($50\text{ physical TPS} \times 50\text{ stride} = 2{,}500\text{ effective iterations/s}$), memory allocations in entity and block entity loops can trigger aggressive Garbage Collection (GC) pauses.
+À haute fréquence ($50\text{ TPS} \times 50\text{ pas} = 2{,}500\text{ itérations/s}$), allouer de la mémoire déclenche de lourdes pauses Garbage Collection (GC).
 
-True Sleep utilizes **static concurrent lock-free caches** across all hot paths:
+True Sleep emploie des **caches statiques sans verrou** :
 
-1. **`truesleep$unfreezeCache`**: Caches dynamic GameRule instances per `EntityType<?>` to eliminate string allocations.
-2. **`truesleep$WORKER_CACHE`**: Caches tag containment results for `#truesleep:worker_mobs`.
-3. **`truesleep$PRODUCTION_MACHINE_CACHE`**: Caches block entity type matching for `#truesleep:accelerated_machines`.
-4. **`TimeWarpManager` GameRule field caching**: Fetches GameRule boolean states once per server tick rather than querying rules inside entity loops.
+1. **`truesleep$unfreezeCache`** : Met en cache les règles par `EntityType<?>` pour éviter les chaînes de caractères.
+2. **`truesleep$WORKER_CACHE`** : Mémorise les résultats pour `#truesleep:worker_mobs`.
+3. **`truesleep$PRODUCTION_MACHINE_CACHE`** : Mémorise les correspondances pour `#truesleep:accelerated_machines`.
+4. **Instantané dans `TimeWarpManager`** : Lit les règles une fois par tick au lieu de répéter les requêtes dans les boucles.
