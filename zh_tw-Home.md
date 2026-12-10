@@ -87,8 +87,8 @@ True Sleep Wiki Root
 
 ---
 
-## 📜 開發與開源協議
+## 📜 開發與授權協議
 
 * **架構師與首席開發者**：**Dasik (Rifaditya)**
 * **所屬作品集**：**Vanilla Outsider (VO)**
-* **開源許可證**：**Dasik Source-on-Request License (DSRL v1.0)**
+* **授權許可證**：**Dasik Source-on-Request License (DSRL v1.0)**
