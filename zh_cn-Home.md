@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Architecture-Time_Warp_Engine-blue?style=for-the-badge" alt="Time Warp Engine">
   <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=openjdk" alt="Java 25">
-  <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License">
+  <a href="https://rifaditya.github.io/DSRL/license.html"><img src="https://img.shields.io/badge/License-DSRL%20v1.0-blue?style=for-the-badge" alt="License DSRL v1.0"></a>
   <img src="https://img.shields.io/badge/Minecraft-26.2+-brightgreen?style=for-the-badge&logo=minecraft" alt="Minecraft 26.2+">
 </p>
 
@@ -91,4 +91,4 @@ True Sleep Wiki Root
 
 * **架构师与首席开发者**：**Dasik (Rifaditya)**
 * **所属作品集**：**Vanilla Outsider (VO)**
-* **开源许可证**：**GNU General Public License v3.0 (GPLv3)**
+* **开源许可证**：**Dasik Source-on-Request License (DSRL v1.0)**
